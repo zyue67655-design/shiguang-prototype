@@ -468,6 +468,12 @@ body{margin:0;background:#E7E3D8;color:var(--ink);font-family:"PingFang SC","Hir
 .xxq{display:flex;flex-wrap:wrap;gap:7px}.xxq span{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid #E6DFCF;border-radius:999px;padding:7px 12px;font-size:12.5px;cursor:pointer}.xxq svg{color:var(--qing);flex:none}
 .rmapb{position:relative;margin:-4px -16px 12px;cursor:pointer}.mapbg.mini{height:230px;margin:0}
 .rmapo{position:absolute;left:12px;right:12px;bottom:10px;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.94);border-radius:14px;padding:9px 12px;box-shadow:0 4px 12px rgba(0,0,0,.08)}.rmapo b{font-size:14px}
+.steps3{display:flex;gap:6px;margin:0 0 10px}
+.sg3{flex:1;min-width:0;background:#fff;border:1px solid #ECE6D8;border-radius:10px;padding:6px 8px 7px}
+.sg3h{display:flex;align-items:baseline;justify-content:space-between;gap:4px;white-space:nowrap}
+.sg3h b{font-size:12.5px;font-weight:600}.sg3h em{font-style:normal;font-size:11px;color:var(--ink2)}
+.sg3 i{display:block;height:3px;background:#EDE8DC;border-radius:2px;margin-top:5px;overflow:hidden}.sg3 i u{display:block;height:100%;background:var(--qing);border-radius:2px}
+.sg3.ok{background:var(--qingbg);border-color:transparent}.sg3.ok b,.sg3.ok em{color:var(--qing)}
 </style></head><body>
 <div class="wrap"><div class="nav"><h1>拾光回响</h1><div class="sub">照护者端 · 交互原型</div><div id="navl"></div></div>
 <div class="stage"><div class="phone" id="phone"></div></div>
@@ -1128,8 +1134,8 @@ function nodeItems(i,who,round){const n=NS[i];let base=round===0?n.rec.items:[MO
 function initNode(st,i){st.logs=[];st.read=NS[i].cards.map((c,k)=>st.st==='done'?1:st.st==='half'?(k<Math.ceil(NS[i].cards.length/2)?1:0):0);
  if(i!==1&&st.saved.length)st.logs.push({d:'12/6',t:'20:14',by:'王敏',who:0,dur:NS[i].rec.dur,items:st.saved.map(x=>({o:x[0],t:x[1],d:x[2],s:x[3]||''})),utt:[UTT[i][0]]})}
 function stepStrip(i){const n=NS[i],st=node(i);const r=st.read.filter(x=>x).length,t=st.tries.filter(x=>x).length,c=i===1?S.form.conf.filter(x=>x).length:st.logs.length;
- const one=(lab,v,tot,ok)=>`<div class="stp2${ok?' ok':''}"><b>${ok?'✓':v}</b><span>${lab}</span><em>${tot}</em></div>`;
- return `<div class="steps2">${one('读一读',r,`${r} / ${n.cards.length}`,r===n.cards.length)}<i></i>${one('试一试',t,`${t} / ${n.tries.length}`,t===n.tries.length)}<i></i>${i===1?one('填一填',c,`${c} / 5`,c===5):one('聊一聊',c,c?`${c} 次`:'还没聊',c>0)}</div>`}
+ const one=(lab,v,tot,txt)=>{const ok=v>=tot;const pct=Math.round(Math.min(v,tot)/tot*100);return `<div class="sg3${ok?' ok':''}"><div class="sg3h"><b>${lab}</b><em>${ok?'✓':txt}</em></div><i><u style="width:${pct}%"></u></i></div>`};
+ return `<div class="steps3">${one('读一读',r,n.cards.length,r+'/'+n.cards.length)}${one('试一试',t,n.tries.length,t+'/'+n.tries.length)}${i===1?one('填一填',c,5,c+'/5'):one('聊一聊',c?1:0,1,'未开始')}</div>`}
 function outline(i){const n=NS[i],st=node(i);const learned=n.cards.filter((c,k)=>st.read[k]).map(c=>c[0]);const did=n.tries.filter((x,k)=>st.tries[k]);
  const talked=i===1?[]:st.logs.flatMap(l=>l.items);
  const sec=(ic,h,body)=>`<div class="ol"><div class="olh"><span>${ic}</span>${h}</div>${body}</div>`;
