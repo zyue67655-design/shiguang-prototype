@@ -146,6 +146,8 @@ body{margin:0;background:#E7E3D8;color:var(--ink);font-family:"PingFang SC","Hir
 .bub.x{background:#fff;border:1px solid #ECE6D8;border-top-left-radius:5px}
 .bub.u{background:var(--qing);color:#fff;margin-left:auto;border-top-right-radius:5px}
 .bub.u2{background:#fff;border:1px solid #ECE6D8;max-width:100%}
+.pv{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:6px;background:#EDE8DC;color:var(--ink2);font-size:11px;font-weight:400;vertical-align:1px;white-space:nowrap}
+.vis{display:flex;gap:6px;align-items:center;margin-top:6px;font-size:11.5px;color:var(--ink2)}.vis .chip{margin:0;padding:3px 10px;font-size:11.5px}
 .tcard{background:var(--sheet);border:1px solid #ECE6D8;border-radius:12px;padding:9px 11px;margin-top:8px}
 /* 地图 */
 .map{position:relative;height:470px;background:radial-gradient(circle at 70% 20%,#F6EFDD,#EFE8D6 60%,#E9E1CC);border-radius:18px;border:1px solid #E4DCC8;overflow:hidden}
@@ -560,6 +562,9 @@ const LI=(main,right='',left='',x='')=>`<div class="li${x?' tap':''}"${x}>${left
 const AIN=t=>`<div class="ain">ⓘ ${t||'小小整理，仅供参考，以您确认的为准'}</div>`;
 const SRC={self:'<span class="src s-self">本人</span>',proxy:'<span class="src s-proxy">代记</span>',add:'<span class="src s-add">补充</span>',ai:'<span class="src s-ai">小小整理</span>'};
 const OWN={p:'<span class="own own-p">妈妈的</span>',me:'<span class="own own-me">我的</span>',fam:'<span class="own own-fam">全家的</span>'};
+const PV=t=>t.pv?'<span class="pv">只自己看</span>':'';
+const VIS=(pv,act,a)=>`<div class="vis"><span>谁能看到</span><span class="chip${pv?'':' on'}"${A(act,{...a,v:0})}>全家</span><span class="chip${pv?' on':''}"${A(act,{...a,v:1})}>只自己看</span></div>`;
+const myTodos=()=>S.todos.filter(t=>!t.pv||t.pv===1||t.pv===S.me);
 const CK=(t,d,x)=>`<div class="li tap"${x}><span class="ck${d?' on':''}">${d?'✓':''}</span><div class="grow${d?' dim':''}">${t}</div></div>`;
 const now=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
 const VOICE=(dur,cls='')=>`<div class="voice ${cls}"${A('play')}><span class="pl">▶</span><span class="wv"></span><span>${dur}</span></div>`;
@@ -654,9 +659,9 @@ function init(){
  return {
   fresh:false,mode:'daily',me:'王敏',call:'妈妈',aware:1,trustee:'王志明',
   members:[{n:'王敏',r:'女儿',role:'主照护者',av:'敏',tel:'138 0013 2210'},{n:'王志明',r:'老伴',role:'协管',av:'明',tel:'139 2216 0563'},{n:'王军',r:'儿子 · 在上海',role:'家人',av:'军',tel:'137 1188 4402'},{n:'小豆',r:'外孙',role:'还没加入',av:'豆',tel:''}],
-  records:[{d:'12/7',t:'20:10',by:'王敏',pain:1,sleep:1,mood:1,obs:[],note:''},{d:'12/8',t:'21:02',by:'王敏',pain:1,sleep:0,mood:1,obs:['吃得下'],note:''},{d:'12/9',t:'19:40',by:'王志明',pain:2,sleep:1,mood:2,obs:['嘴干'],note:''},{d:'今天',t:'09:30',by:'王志明',pain:1,sleep:1,mood:1,obs:['嘴干'],note:'比昨天睡得好些，早上说想吃老家的藕夹'}],
+  records:[{d:'12/7',t:'20:10',by:'王敏',pain:1,sleep:1,mood:1,obs:[],note:''},{d:'12/8',t:'21:02',by:'王敏',pain:1,sleep:0,mood:1,obs:['吃得下'],note:''},{d:'12/9',t:'19:40',by:'王志明',pain:2,sleep:1,mood:2,obs:['嘴干'],note:''},{d:'今天',t:'06:40',by:'王志明',pain:1,sleep:2,mood:1,obs:['嘴干'],note:'夜里醒了两次，说口干，喂了几口温水又睡了'},{d:'今天',t:'09:30',by:'王敏',pain:1,sleep:1,mood:1,obs:['嘴干'],note:'接班时她精神还行，早上说想吃老家的藕夹'}],
   alert:null,
-  todos:[{id:1,t:'取止痛药',when:'明天',from:'和小小聊',done:false},{id:2,t:'周四学做藕夹',when:'周四',from:'一起完成小小的心愿',done:false},{id:3,t:'把商量好的结论发给王军',when:'',from:'和家人好好沟通商量',done:false},{id:4,t:'缴纳住院押金',when:'',from:'',done:true,by:'王军'},{id:5,t:'买护理垫',when:'',from:'',done:true,by:'王敏'}],
+  todos:[{id:1,t:'取止痛药',when:'明天',from:'和小小聊',done:false},{id:2,t:'周四学做藕夹',when:'周四',from:'一起完成小小的心愿',done:false},{id:3,t:'把商量好的结论发给王军',when:'',from:'和家人好好沟通商量',done:false},{id:6,t:'周五下午给自己约个按摩',when:'周五',from:'说说心里话',done:false,pv:1},{id:4,t:'缴纳住院押金',when:'',from:'',done:true,by:'王军'},{id:5,t:'买护理垫',when:'',from:'',done:true,by:'王敏'}],
   msgs:[{t:'待办',m:'王军 做完了：缴纳住院押金',go:'todo',read:0,time:'14:30'},{t:'拾光碎片',m:'王军 上传了 2 张老照片',go:'album',read:0,time:'昨天'},{t:'家庭说明书',m:'新确定了 2 件事',go:'book',p:{seg:1},read:1,time:'12/8'},{t:'一页纸',m:'王敏 发送了护工版',go:'book',read:1,time:'12/6'},{t:'家人加入',m:'王军 加入了家庭',go:'family',read:1,time:'12/4'}],
   nodes:NS.map((n,k)=>({st:nodeSt[k],tries:n.tries.map((x,j)=>j<n.done),saved:(n.rec&&nodeSt[k])?n.rec.items.map(x=>x.slice()):[],more:false})),
   form:{part:0,pos:9,ans:[[0,0,2],[1,1,2,1],[0,0,null],[0,2],[0,0]],v:[['要，疼起来太难受了','能在家就在家','不折腾了'],['不要按，太遭罪','不插管','这个到时候再说吧','不要'],['要有人陪着','放点越剧',''],['',''],['','']],conf:[1,1,0,1,1],final:0,saved:false},
@@ -795,7 +800,7 @@ function focusBind(b){const e=document.querySelector(`[data-bind="${b}"]`);if(e)
 ACT.ob2next=()=>{const o=S.ob;if(!o.name.trim()){toast('请填写病人姓名');return}if(o.call===2&&!o.callX.trim()){toast('请填写您对 TA 的称呼');return}if(o.rel===2&&!o.relX.trim()){toast('请填写您和 TA 的关系');return}if(o.where===3&&!o.whereX.trim()){toast('请填写 TA 现在在哪');return}S.aware=o.aware;S.call=o.call===2?o.callX.trim():['妈妈','爸爸'][o.call];go('ob3')};
 SC.ob3={t:'创建家庭',ob:1,dt:()=>'建家庭 3/3 · 邀请家人',desc:'把家里其他人拉进来，一起照顾。可以跳过，以后在"我的"里再邀请。',
  hd:()=>({l:'<span class="bk" data-back="1">‹</span>',r:'<span class="m">3/3</span>'}),
- body:()=>`<div class="big2" style="margin:14px 0 4px">邀请家人一起照顾</div><div class="m">家人加入后，记录、提醒、待办全家都能看到</div>
+ body:()=>`<div class="big2" style="margin:14px 0 4px">邀请家人一起照顾</div><div class="m">家人加入后，记录、提醒、待办全家都能看到（标了"只自己看"的待办除外）</div>
 <div class="lst" style="margin-top:12px">${LI('<div class="t">微信邀请</div>',CHEV,'<span class="ic">💬</span>',A('obInvite','已打开微信，选好家人就能发送'))}${LI('<div class="t">出示二维码</div>',CHEV,'<span class="ic">▦</span>',A('obInvite','二维码已生成，请家人扫一扫'))}${LI('<div class="t">复制邀请链接</div>',CHEV,'<span class="ic">🔗</span>',A('obInvite','邀请链接已复制'))}</div>
 <div class="sec">已邀请 ${S.ob.inv}</div><div class="lock" style="text-align:left">邀请链接 7 天有效，家人加入时由您确认</div>
 <span class="btn" style="margin-top:22px"${A('obDone')}>完成</span><span class="btn2"${A('obDone')}>稍后邀请</span>`};
@@ -831,14 +836,16 @@ function summary(r,prev){if(r.note)return r.note+'。';const a=[];if(prev){if(r.
 // ===== 今日卡片（参考 Apple 卡片轮播 / Oura 一句话结论 / Calm 柔和底色）=====
 function dayHead(r,prev){if(r.pain===3)return ['今天疼得厉害','需要找医生调一调止痛','hot'];if(prev&&r.pain>prev.pain)return ['比前几天疼一些','多留意，按时用药','warn'];if(r.sleep===2||r.mood>=2)return ['今天有点难熬','多陪陪，听她说说','warn'];return ['今天还算平稳','照常陪着就好','calm']}
 const TCARD=(cls,tag,inner,go,n,tot)=>`<div class="tcd ${cls}"${go}><div class="tct"><span class="tg2">${tag}</span><span class="tcn">${n} / ${tot}</span></div>${inner}</div>`;
-function dayCard(tot){const r=latest(),today=!S.fresh&&r&&r.d==='今天';const prev=S.records[S.records.length-2];
+// 当天有 2 条及以上记录时，小小把几个人的备注合成一段（只概括，不加判断）。原型里按顺序拼接示意。
+function daySum(T){if(T.length<2)return '';return T.map(x=>x.note?x.note.replace(/[。，；\s]+$/,''):x.t+' 记了'+PAIN[x.pain]+(x.obs.length?'，'+x.obs.join('、'):'')).join('；')+'。'}
+function dayCard(tot){const r=latest(),today=!S.fresh&&r&&r.d==='今天';const before=S.records.filter(x=>x.d!=='今天');const prev=before[before.length-1]||S.records[S.records.length-2];const T=S.records.filter(x=>x.d==='今天');const sum=T.length>1?daySum(T):'';const who=[...new Set(T.map(x=>x.by))];
  if(!today)return TCARD('c-day','日报',`<div class="tch">${S.call}今天</div><div class="tcs">还没有记录</div><div class="mt3"><div><b>—</b><span>疼痛</span></div><div><b>—</b><span>睡眠</span></div><div><b>—</b><span>心情</span></div></div><div class="tcb dim">点下面"记录${S.call}的今天"，说一句就行。家里谁记都可以，全家都能看到。</div><img class="cimg" src="${IMG.emp1}">`,G('record'),1,tot);
  const h=dayHead(r,prev);const L=S.records.slice(-4);
  return TCARD('c-day '+h[2],'日报 · '+r.t,`<div class="tch">${h[0]}</div><div class="tcs">${h[1]}</div>
 <div class="mt3"><div><b>${PAIN[r.pain]}</b><span>疼痛</span></div><div><b>${r.sleepX||SLEEP[r.sleep]}</b><span>睡眠</span></div><div><b>${r.moodX||MOOD[r.mood]}</b><span>心情</span></div></div>
-<div class="tcb">${r.note?r.note+'。':(r.obs.length?'看到：'+r.obs.join('、')+'。':'')}</div>
+<div class="tcb">${sum||(r.note?r.note+'。':(r.obs.length?'看到：'+r.obs.join('、')+'。':''))}</div>
 <div class="spark">${L.map((x,k)=>`<div><i class="${x.pain===3?'hot':k===L.length-1?'now':''}" style="height:${8+x.pain*9}px"></i><span>${x.d==='今天'?x.t:x.d}</span></div>`).join('')}<em>近 4 次疼痛</em></div>
-<div class="tcf"><span>${r.by} 记录 · 小小整理，仅供参考</span><span>看记录 ›</span></div>`,G('daylog'),1,tot)}
+<div class="tcf"><span>${sum?who.join('、')+' 记了 '+T.length+' 次 · 小小整理，仅供参考':r.by+' 记录'}</span><span>看记录 ›</span></div>`,G('daylog'),1,tot)}
 function homeCards(fresh){const cards=[];const tot=4;let n=1;
  cards.push(dayCard(tot));n++;
  if(fresh)cards.push(TCARD('c-mood','情绪 · 给您的',`<img class="cimg" src="${IMG.emp2}"><div class="tch">您的心情<br>会记在这里</div><div class="tcs">还没有记录</div><div class="slp2 empty2">${['今天','昨天','前天'].map(x=>`<div><span>${x}</span><i></i><b>—</b></div>`).join('')}</div><div class="tcb">累了、烦了、睡不好，跟小小说一句就行。这里只有您自己能看到。</div><div class="tcf"><span>🔒 仅自己可见</span><span class="pill">和小小说说 ›</span></div>`,G('chat',{mode:'talk'}),n++,tot));
@@ -847,17 +854,19 @@ function homeCards(fresh){const cards=[];const tot=4;let n=1;
  cards.push(TCARD('c-care','观察与照护',`<div class="ill"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#4E6A5E" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3c3.5 4.2 6 7.4 6 10.5A6 6 0 0 1 6 13.5C6 10.4 8.5 7.2 12 3z"/></svg></div><div class="tch sm">${HOW[0][0][0]}</div><div class="tcb">吃不下的时候不要强迫。用棉签沾温水润润嘴唇和口腔，一天多做几次——嘴巴湿润，比多吃一口更重要。</div><div class="tcf"><span>来源：${HOW[0][0][2]}</span><span>看全文 ›</span></div>`,G('card',{seg:0,k:0}),n++,tot));
  return `<div class="row sp"><div class="sec">今日卡片</div><span class="lk2"${G('how')}>我该怎么办 ›</span></div><div class="kc tcw" id="hc">${cards.join('')}</div><div class="dots" data-for="hc">${cards.map((c,k)=>`<i class="${k?'':'on'}"></i>`).join('')}</div>`}
 function recNode(){let k=S.nodes.findIndex(n=>n.st==='');if(k<0)k=S.nodes.findIndex(n=>n.st==='half');return k<0?0:k}
-function dailyHome(){const td=S.todos.filter(t=>!t.done).slice(0,(S.alert&&!S.alert.follower)?1:2);const k=recNode();
+function dailyHome(){const td=myTodos().filter(t=>!t.done).slice(0,(S.alert&&!S.alert.follower)?1:2);const k=recNode();
  return `<div class="row sp"><div class="sec" style="margin-top:2px">今日待办</div><span class="lk2"${G('todo')}>全部 ›</span></div><div class="lst">
 ${S.alert&&!S.alert.follower?LI(`<div class="t red">${S.call}今天很疼，还没人跟进</div><div class="m">${S.alert.by} ${S.alert.t} 记录</div>`,CHEV,'<span class="ic">⚠</span>',G('alert')):''}
-${td.map(t=>CK(`${t.t}${t.when?` <span class="m">· ${t.when}</span>`:''}`,0,A('toggleTodo',t.id))).join('')}
+${td.map(t=>CK(`${t.t}${t.when?` <span class="m">· ${t.when}</span>`:''}${PV(t)}`,0,A('toggleTodo',t.id))).join('')}
 ${LI(`<div class="m">今天可以看看</div><div class="t">${NS[k].name}</div>`,CHEV,'<span class="ic">◎</span>',G('node',{i:k}))}</div>${homeCards(false)}`}
 function freshHome(){return `<div class="sec" style="margin-top:2px">今日待办</div><div class="lst">${LI(`<div class="m">先看看</div><div class="t">读懂生命陪伴的功课</div>`,CHEV,'<span class="ic">◎</span>',G('node',{i:0}))}${LI(`<div class="t">邀请家人一起照顾</div>`,CHEV,'<span class="ic">＋</span>',A('invite'))}</div>${homeCards(true)}`}
 SC.home={t:'',dt:()=>S.mode==='last'?'最后的日子':S.mode==='gone'?'纪念页':S.fresh?'首页 · 刚建好家庭':'首页',
- desc:()=>S.mode==='last'?'切到"最后的日子"以后，全家首页只留下最需要的四样东西。可以随时切回日常照护。':S.mode==='gone'?'标记离世后，照护提醒全部停止，首页变成纪念页。妈妈留下的内容由她指定的托管人保管。7 天内可以撤销。':S.fresh?'刚建好家庭，还没有记录。底部"记录'+S.call+'的今天"随时可以记，记的是病人当天的情况。':'从上到下：今日待办（也告诉您下一步可以看什么）→ 今日卡片（日报、情绪、沟通、观察与照护，左右滑）→ 底部"记录'+S.call+'的今天"（记病人当天的情况）。右下角的"小"是小小，想说什么都可以找它。',
+ desc:()=>S.mode==='last'?'切到"最后的日子"以后，全家首页只留下最需要的四样东西。可以随时切回日常照护。':S.mode==='gone'?'标记离世后，照护提醒全部停止，首页变成纪念页。妈妈留下的内容由她指定的托管人保管。7 天内可以撤销。':S.fresh?'刚建好家庭，还没有记录。底部"记录'+S.call+'的今天"随时可以记，记的是病人当天的情况。':'从上到下：今日待办（也告诉您下一步可以看什么）→ 今日卡片（日报、情绪、沟通、观察与照护，左右滑。日报的判断和数字按记录算；当天几个人都记了，小小把大家的备注合成一段）→ 底部"记录'+S.call+'的今天"（记病人当天的情况）。右下角的"小"是小小，想说什么都可以找它。',
  hd:()=>S.mode==='gone'?{l:'',t:''}:{l:`<span class="hi">${greet()}，${S.me}</span>`,t:'',r:`<span class="bell"${G('msgs')}>${ICON.bell}${unread()?`<i>${unread()}</i>`:''}</span><span class="av sm"${G('me')}>${S.me.slice(-1)}</span>`},
  mic:()=>S.mode==='daily'?{label:'记录'+S.call+'的今天',run:()=>go('record')}:null,fab:()=>false,
  body:()=>S.mode==='last'?lastHome():S.mode==='gone'?memorial():`<div class="homefill">${S.fresh?freshHome():dailyHome()}</div>`};
+const CKV=(h,d,x,t)=>`<div class="li"><div class="row grow tap" style="gap:10px"${x}><span class="ck${d?' on':''}">${d?'✓':''}</span><div class="grow">${h}</div></div><span class="pv tap" style="${t.pv?'':'background:var(--qingbg);color:var(--qing)'}"${A('todoVis',t.id)}>${t.pv?'只自己看':'全家'}</span></div>`;
+ACT.todoVis=id=>{const t=S.todos.find(x=>x.id===id);t.pv=t.pv?0:1;render();toast(t.pv?'改为只自己看，家人那边不再显示':'改为全家可见')};
 ACT.toggleTodo=id=>{const t=S.todos.find(x=>x.id===id);t.done=!t.done;t.by=S.me;render();toast(t.done?'做完了：'+t.t:'改回要做的')};
 
 // 记录今天
@@ -901,9 +910,9 @@ ${a.follower?`<span class="btn2 done"${A('toast',a.follower+' 正在跟进，家
 ACT.follow=()=>{S.alert.follower=S.me;render();toast('已告诉家人：您在跟进')};
 
 // 待办
-SC.todo={t:'待办',desc:'一张清单，之前提到要做的事都在这里，做完打勾。不分认领、不用填表；要加一条，跟小小说一句就行。',
+SC.todo={t:'待办',desc:'一张清单，之前提到要做的事都在这里，做完打勾。不分认领、不用填表；要加一条，跟小小说一句就行。默认全家都能看到；记下时选"只自己看"的，只有自己能看到，标着"只自己看"，家人那边不显示、也不提醒。点右边的标签可以改。',
  mic:{label:'跟小小说一句，加一条',run:()=>go('chat',{mode:'todo'})},
- body:()=>{const u=S.todos.filter(t=>!t.done),d=S.todos.filter(t=>t.done);return `<div class="sec">要做的 ${u.length}</div><div class="lst">${u.length?u.map(t=>CK(`${t.t}${t.when?` · ${t.when}`:''}${t.from?`<div class="m">来自：${t.from}</div>`:''}`,0,A('toggleTodo',t.id))).join(''):'<div class="li"><div class="grow m">都做完了</div></div>'}</div><div class="sec">做完的 ${d.length}</div><div class="lst">${d.map(t=>CK(`${t.t}<div class="m">${t.by||''} 做完了</div>`,1,A('toggleTodo',t.id))).join('')}</div>`}};
+ body:()=>{const L=myTodos(),u=L.filter(t=>!t.done),d=L.filter(t=>t.done);return `<div class="sec">要做的 ${u.length}</div><div class="lst">${u.length?u.map(t=>CKV(`${t.t}${t.when?` · ${t.when}`:''}${t.from?`<div class="m">来自：${t.from}</div>`:''}`,0,A('toggleTodo',t.id),t)).join(''):'<div class="li"><div class="grow m">都做完了</div></div>'}</div><div class="sec">做完的 ${d.length}</div><div class="lst">${d.map(t=>CK(`${t.t}${PV(t)}<div class="m">${t.by||''} 做完了</div>`,1,A('toggleTodo',t.id))).join('')}</div>`}};
 
 // 小小
 const TALK=[['有时候会烦她，烦完又很内疚。','照顾一个人四十多天，会烦很正常。今天最累的是哪一刻？'],['半夜她喊疼，我不知道怎么办。','那一刻一定很慌。半夜疼起来，先按医生开的方子给药；还压不住，就打给主管医生。需要的话，也可以请一位志愿者来陪陪，让您喘口气。',[['找志愿者','go','vol'],['先不用','say','好的，需要的时候跟我说。']]],['明天上午还得陪她去复诊。','好的。需要我帮您记为待办吗？',null,{t:'陪妈妈复诊',when:'明天 09:00'}],['嗯，先这样吧。','好，您今晚早点睡。想说的时候，按住就行，我都在。']];
@@ -936,7 +945,7 @@ const hasUser=c=>c.msgs.some(m=>m.w==='u');
 function chatView(c){const m=c.id;
  if(c.kind==='free'&&!hasUser(c))return `<div class="xxw"><div class="lampc big">${ICON.lamp}</div><div class="big2" style="margin-top:12px">${greet()}，${S.me}</div><div class="m" style="margin-top:4px;line-height:1.7">我是小小。照顾${S.call}的事、您自己的心事，<br>都可以跟我说。打字或按住话筒都行。</div></div>
 <div class="sec" style="margin-top:6px">可以这样问我</div><div class="sug">${SUGS.map(x=>`<div${A('xxSug',x[0])}><span>${ICON[x[2]]}</span>${x[1].replace('__',S.call)}</div>`).join('')}</div>`;
- return `${c.kind!=='free'?`<div class="topicb"><span class="ftag">${c.from}</span><b>${c.topic}</b>${c.kind==='talk'?'<span class="m">仅自己可见</span>':''}</div>`:''}`+c.msgs.map((b,k)=>b.w==='s'?`<div class="sysm">${b.t}</div>`:`<div class="bub ${b.w}">${b.t}${b.todo?`<div class="tcard"><div class="t">${b.todo.t}</div><div class="m">${b.todo.when} · 提前 1 小时提醒</div>${b.todo.st==='saved'?'<div class="ok">✓ 已记为待办</div>':b.todo.st==='no'?'<div class="m">好的，不记了</div>':`<div class="row" style="gap:6px;margin-top:6px"><span class="chip on"${A('tdSave',{m,k})}>记下</span><span class="chip"${A('tdEdit',{m,k})}>改一改</span><span class="chip"${A('tdNo',{m,k})}>不用</span></div>`}</div>`:''}${b.chips&&!b.picked?`<div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap">${b.chips.map((x,j)=>`<span class="chip on"${A('chatChip',{m,k,j})}>${x[0]}</span>`).join('')}</div>`:''}</div>`).join('')}
+ return `${c.kind!=='free'?`<div class="topicb"><span class="ftag">${c.from}</span><b>${c.topic}</b>${c.kind==='talk'?'<span class="m">仅自己可见</span>':''}</div>`:''}`+c.msgs.map((b,k)=>b.w==='s'?`<div class="sysm">${b.t}</div>`:`<div class="bub ${b.w}">${b.t}${b.todo?`<div class="tcard"><div class="t">${b.todo.t}</div><div class="m">${b.todo.when} · 提前 1 小时提醒</div>${b.todo.st==='saved'?`<div class="ok">✓ 已记为待办${b.todo.pv?'<span class="pv">只自己看</span>':''}</div>`:b.todo.st==='no'?'<div class="m">好的，不记了</div>':`${VIS(b.todo.pv,'tdVis',{m,k})}<div class="row" style="gap:6px;margin-top:6px"><span class="chip on"${A('tdSave',{m,k})}>记下</span><span class="chip"${A('tdEdit',{m,k})}>改一改</span><span class="chip"${A('tdNo',{m,k})}>不用</span></div>`}</div>`:''}${b.chips&&!b.picked?`<div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap">${b.chips.map((x,j)=>`<span class="chip on"${A('chatChip',{m,k,j})}>${x[0]}</span>`).join('')}</div>`:''}</div>`).join('')}
 function chatSay(c){if(c.kind==='free'){c.kind='talk';c.topic='说说心里话';c.from='小小';c.ic='lamp';c.msgs.push({w:'x',t:CT.talk.first()})}const L=CT[c.kind].L;const i=c.step;const s=i<L.length?L[i]:['今天就到这儿吧。','好，早点歇着。想说的时候我都在，这段对话也会一直留着。'];c.step++;c.msgs.push({w:'u',t:S._typed||s[0]});c.msgs.push({w:'x',t:s[1],chips:s[2],todo:s[3]?{...s[3],st:''}:null});S.chat[c.id]=c.msgs;touch(c)}
 const XHD=()=>({l:`<span class="bk" data-back="1">‹</span><span class="hbtn"${G('xxhist')}>${ICON.list}<em>历史</em></span>`,t:'小小',r:`<span class="hbtn"${A('xxNew')}>＋<em>新对话</em></span>`});
 SC.xx={t:'小小',bottom:1,dt:()=>'小小 · 对话',desc:'点底部中间的"小小"，打开一个全屏的对话页（底部导航收起，左上角 ‹ 返回）。下面是输入栏：可以打字发送，也可以按住右边的话筒说话。新对话先给几个"可以这样问我"的话题，点一个就开始聊，也可以直接按住说。左上角"历史"能看到聊过的所有对话，点进去接着聊；右上角"新对话"随时开一个新的。从首页、陪伴手记、疼痛提醒、搭把手等地方进来，会开启对应的话题。',
@@ -949,15 +958,16 @@ ACT.xxNew=()=>{const c=S.xxCur&&getConv(S.xxCur);if(cur().n==='xx'&&c&&!hasUser(
 SC.xxhist={t:'历史对话',under:'xx',dt:()=>'小小 · 历史对话',desc:'聊过的所有对话都在这里，按时间排，最近聊的在最上面。每条写着从哪开始聊的、最后一句话。点进去可以接着聊。',
  hd:()=>({r:`<span class="hbtn"${A('xxNew')}>＋<em>新对话</em></span>`}),
  body:()=>{const L=convs();const g=[['今天',L.filter(c=>c.when.startsWith('今天'))],['更早',L.filter(c=>!c.when.startsWith('今天'))]];return g.filter(x=>x[1].length).map(x=>`<div class="sec">${x[0]}</div><div class="lst">${x[1].map(c=>LI(`<div class="row sp"><span class="t">${c.topic}</span><span class="m">${c.when.replace('今天 ','')}</span></div><div class="row" style="gap:6px;margin-top:2px"><span class="ftag">${c.from}</span>${c.kind==='node'&&c.saved?'<span class="ftag ok2">已整理</span>':''}${c.kind==='talk'?'<span class="ftag">仅自己可见</span>':''}</div><div class="m clamp1">${lastLine(c)}</div>`,CHEV,`<span class="ic">${ICON[c.ic]||ICON.comm}</span>`,openConv(c))).join('')}</div>`).join('')+'<div class="lock">心里话只有您自己能看到；陪伴手记里的对话，整理成要点后家人才能看到</div>'}};
-SC.chat={t:'小小',bottom:1,under:'xx',dt:p=>{const c=getConv(p.cid);return c?'和小小聊 · '+c.topic:'和小小聊'},desc:p=>{const c=getConv(p.cid);return (c&&c.kind==='todo')?'说到要做的事，小小会问一句要不要记成待办。点"记下"就进了待办清单。这段对话会留在"历史"里，随时能回来接着聊。':'从这一页进来，就是这个话题。按住说话，松开发送。聊过的都留在"历史"里；右上角"＋"随时开一个新对话。'},
+SC.chat={t:'小小',bottom:1,under:'xx',dt:p=>{const c=getConv(p.cid);return c?'和小小聊 · '+c.topic:'和小小聊'},desc:p=>{const c=getConv(p.cid);return (c&&c.kind==='todo')?'说到要做的事，小小会问一句要不要记成待办。可以选全家看到还是只自己看，点"记下"就进了待办清单。这段对话会留在"历史"里，随时能回来接着聊。':'从这一页进来，就是这个话题。按住说话，松开发送。聊过的都留在"历史"里；右上角"＋"随时开一个新对话。'},
  hd:()=>({t:'小小',r:`<span class="hbtn"${G('xxhist')}>${ICON.list}<em>历史</em></span><span class="hbtn"${A('xxNew')}>＋</span>`}),
  enter:p=>{let c=p.cid&&getConv(p.cid);if(!c){const k=p.mode||'talk',d=CT[k];c={id:nid(),kind:k,topic:ctT(d,p),from:d.from,ic:d.ic,when:'今天 '+now(),step:0,msgs:[{w:'x',t:d.first(p)}]};S.pending=c;p.cid=c.id}S.chat[c.id]=c.msgs},
  mic:p=>({compose:1,run:()=>chatSay(getConv(p.cid))}),
  body:p=>chatView(getConv(p.cid))};
-ACT.tdSave=a=>{const b=S.chat[a.m][a.k];S.todos.unshift({id:Date.now(),t:b.todo.t,when:b.todo.when,from:'和小小聊',done:false});b.todo.st='saved';render();toast('已记为待办')};
+ACT.tdSave=a=>{const b=S.chat[a.m][a.k];S.todos.unshift({id:Date.now(),t:b.todo.t,when:b.todo.when,from:'和小小聊',done:false,pv:b.todo.pv?1:0});b.todo.st='saved';render();toast(b.todo.pv?'已记为待办，只有您能看到':'已记为待办，全家都能看到')};
+ACT.tdVis=a=>{S.chat[a.m][a.k].todo.pv=a.v;render()};
 ACT.tdNo=a=>{S.chat[a.m][a.k].todo.st='no';render()};
-ACT.tdEdit=a=>{const b=S.chat[a.m][a.k];sheet(`<div class="sh">改一改</div><div class="lst form"><div class="fi"><span>要做的事</span><input id="tdt" value="${b.todo.t}"></div><div class="fi"><span>什么时候</span><input id="tdw" value="${b.todo.when}"></div></div><span class="btn"${A('tdEditSave',a)}>好了</span><span class="btn2"${A('closeSheet')}>取消</span>`)};
-ACT.tdEditSave=a=>{const b=S.chat[a.m][a.k];b.todo.t=document.getElementById('tdt').value||b.todo.t;b.todo.when=document.getElementById('tdw').value||b.todo.when;closeSheet();render()};
+ACT.tdEdit=a=>{const b=S.chat[a.m][a.k];sheet(`<div class="sh">改一改</div><div class="lst form"><div class="fi"><span>要做的事</span><input id="tdt" value="${b.todo.t}"></div><div class="fi"><span>什么时候</span><input id="tdw" value="${b.todo.when}"></div></div><div class="vis" style="margin:4px 2px 10px"><span>谁能看到</span><label class="chip"><input type="radio" name="tdpv" value="0"${b.todo.pv?'':' checked'}> 全家</label><label class="chip"><input type="radio" name="tdpv" value="1"${b.todo.pv?' checked':''}> 只自己看</label></div><span class="btn"${A('tdEditSave',a)}>好了</span><span class="btn2"${A('closeSheet')}>取消</span>`)};
+ACT.tdEditSave=a=>{const b=S.chat[a.m][a.k];b.todo.t=document.getElementById('tdt').value||b.todo.t;b.todo.when=document.getElementById('tdw').value||b.todo.when;const r=document.querySelector('input[name=tdpv]:checked');if(r)b.todo.pv=+r.value;closeSheet();render()};
 ACT.chatChip=a=>{const b=S.chat[a.m][a.k];const c=b.chips[a.j];b.picked=1;if(c[1]==='go'){render();go(c[2])}else if(c[1]==='call'){render();ACT.call({n:'陈医生',sub:'南山医院 安宁疗护科 · 主管医生',tel:'0755-2655 3111'})}else{S.chat[a.m].push({w:'x',t:c[2]});render()}};
 
 // 我该怎么办
@@ -986,11 +996,12 @@ SC.nt={t:'可以试试',under:'map',dt:p=>'可以试试 · '+NS[p.i].name,desc:'
 <div class="k dash tap"${G('shop')}><div class="row sp"><span class="m">相关服务</span>${CHEV}</div><div style="font-size:13px">${n.shop}</div></div>`}};
 ACT.toggleTry=a=>{const st=node(a.i);st.tries[a.k]=!st.tries[a.k];setNodeSt(a.i);render()};
 function recExtra(n){const r=S.rec,e=n.rec.extra||{};let h='';
- if(e.todo){h+=r.ex==='todo'?`<div class="k"><div class="ok">✓ 已记为待办：${e.todo}</div></div>`:r.ex==='todono'?'':`<div class="k"><div>您提到"${e.todo}"，需要我帮您记为待办吗？</div><div class="row" style="gap:6px;margin-top:6px"><span class="chip on"${A('recTodo',e.todo)}>记下</span><span class="chip"${A('recEx','todono')}>不用</span></div></div>`}
+ if(e.todo){h+=r.ex==='todo'?`<div class="k"><div class="ok">✓ 已记为待办：${e.todo}${r.tdpv?'<span class="pv">只自己看</span>':''}</div></div>`:r.ex==='todono'?'':`<div class="k"><div>您提到"${e.todo}"，需要我帮您记为待办吗？</div>${VIS(r.tdpv,'recVis',{})}<div class="row" style="gap:6px;margin-top:6px"><span class="chip on"${A('recTodo',e.todo)}>记下</span><span class="chip"${A('recEx','todono')}>不用</span></div></div>`}
  if(e.frag){h+=r.ex==='frag'?`<div class="k"><div class="ok">✓ 已留作拾光碎片</div></div>`:r.ex==='fragno'?'':`<div class="k lampb"><div>这段讲得真好。要把这一刻留作一段「拾光碎片」吗？</div><div class="row" style="gap:6px;margin-top:6px"><span class="chip on"${A('recFrag')}>留下来</span><span class="chip"${A('recEx','fragno')}>先不用</span></div></div>`}
  if(n.lock)h+=`<div class="lock">${n.lock}</div>`;return h}
 ACT.recEx=v=>{S.rec.ex=v;render()};
-ACT.recTodo=t=>{S.todos.unshift({id:Date.now(),t,when:'',from:NS[S.rec.i].name,done:false});S.rec.ex='todo';render();toast('已记为待办')};
+ACT.recTodo=t=>{S.todos.unshift({id:Date.now(),t,when:'',from:NS[S.rec.i].name,done:false,pv:S.rec.tdpv?1:0});S.rec.ex='todo';render();toast(S.rec.tdpv?'已记为待办，只有您能看到':'已记为待办，全家都能看到')};
+ACT.recVis=a=>{S.rec.tdpv=a.v;render()};
 ACT.recFrag=()=>{const x=S.rec.items[0];S.photos.push({id:'f'+Date.now(),img:'',bg:'#EADFC8',title:x.t.slice(0,10),sub:'从陪伴手记留下的',told:1,dur:S.rec.dur,add:'',tags:['人物'],people:['王秀兰'],story:x.t});S.rec.ex='frag';render();toast('已留作拾光碎片')};
 // ===== 陪伴手记 · 单件事（一页看完：读一读 → 试一试 → 和小小聊，聊完整理成记录）=====
 const UTT=[
@@ -1080,22 +1091,22 @@ const fConf=()=>{const f=S.form;f.conf=FORM.map((P0,k)=>f.ans[k].every(x=>x!==nu
 SC.formintro={t:'生前预嘱',under:'map',chain:[{n:'node',p:{i:1}}],dt:()=>'生前预嘱 · 开始前',desc:'这是妈妈自己的决定，您只帮忙念题、帮她点选，不替她选。流程是：一题一题念给她听 → 她怎么说就怎么选，可以按住录下她的原话 → 全部问完，整份念给她听一遍，请她说一句确认。累了随时停，下次接着来。',
  cta:()=>{const n=QS.length-fLeft().length;return {label:n?`接着问（第 ${Math.min(S.form.pos,QS.length-1)+1} 题）`:'妈妈在身边，开始',x:A('formStart')}},
  body:()=>{const n=QS.length-fLeft().length;return `<div class="big2" style="margin:6px 0 4px">和${S.call}一起填生前预嘱</div><div class="m">这是${S.call}自己的决定，您只帮忙念、帮忙点</div>
-<div class="howto">${[['坐在'+S.call+'身边','一题一题念给她听，可以点"念给她听"让手机读'],[S.call+'怎么说，就怎么选','按住底部按钮，能把她的原话录下来，自动选好'],['最后整份念给她听','她听完说一句"这是我的意思"，就算确认了']].map((x,k)=>`<div class="hw"><b>${k+1}</b><div><div class="t">${x[0]}</div><div class="m">${x[1]}</div></div></div>`).join('')}</div>
+<div class="howto">${[['坐在'+S.call+'身边','一题一题念给她听，可以点"念给她听"让手机读'],[S.call+'怎么说，就怎么选','按住底部按钮，把她的原话录下来，再照她说的点一个'],['最后整份念给她听','她听完说一句"这是我的意思"，就算确认了']].map((x,k)=>`<div class="hw"><b>${k+1}</b><div><div class="t">${x[0]}</div><div class="m">${x[1]}</div></div></div>`).join('')}</div>
 <div class="lst pad">${F('一共',QS.length+' 题，分 5 部分')}${F('已经问了',n+' 题')}${F('大概要','15 分钟，可以分几次')}</div>
 <div class="k warm" style="margin-top:10px"><div class="t">${S.call}累了、不想说了</div><div class="m" style="margin-top:3px">就先停下，点左上角返回，问过的都会留着。不要催她。</div></div>
 <div class="lock">这里填的不是法律文件，正式签署请到正规渠道办理</div>`}};
 ACT.formStart=()=>{const f=S.form;if(QS.length===fLeft().length)f.pos=0;else{const L=fLeft();f.pos=L.length?QS.findIndex(q=>q.k===L[0].k&&q.j===L[0].j):QS.length-1}go('form')};
-SC.form={t:'生前预嘱',under:'map',chain:[{n:'node',p:{i:1}},{n:'formintro',p:{}}],dt:()=>{const q=QS[S.form.pos];return `生前预嘱 · 第 ${S.form.pos+1} 题`},desc:'一屏一题。念给妈妈听，她怎么说就怎么选：按住底部左边的按钮，录下她的原话，小小会帮您选好；也可以直接点选项。选好点"下一题"。',
+SC.form={t:'生前预嘱',under:'map',chain:[{n:'node',p:{i:1}},{n:'formintro',p:{}}],dt:()=>{const q=QS[S.form.pos];return `生前预嘱 · 第 ${S.form.pos+1} 题`},desc:'一屏一题。念给妈妈听，她怎么说就怎么选：按住底部左边的按钮录下她的原话，再照她说的点一个选项。不录也可以直接点。录音只保存原话，不会替您选。选好点"下一题"。',
  hd:()=>({r:`<span class="m">${S.form.pos+1} / ${QS.length}</span>`}),
- mic:()=>{const f=S.form,q=QS[f.pos];const last=f.pos===QS.length-1;return {label:'按住录下妈妈的话',short:'录下妈妈的话',primary:[last?'问完了，念给她听':'下一题','formNextQ'],run:()=>{const s=MOMSAY[q.k][q.j];f.ans[q.k][q.j]=s[0];f.v[q.k][q.j]=s[1];fConf();f.final=0;toast('记下了，按她说的选好了')}}},
+ mic:()=>{const f=S.form,q=QS[f.pos];const last=f.pos===QS.length-1;return {label:'按住录下妈妈的话',short:'录下妈妈的话',primary:[last?'问完了，念给她听':'下一题','formNextQ'],run:()=>{const s=MOMSAY[q.k][q.j];f.v[q.k][q.j]=s[1];f.final=0;render();toast(f.ans[q.k][q.j]===null?'录下了，请照她说的点一个':'录下了')}}},
  body:()=>{const f=S.form,q=QS[f.pos],P0=FORM[q.k],Q=P0.q[q.j],a=f.ans[q.k][q.j],v=f.v[q.k][q.j];return `<div class="pbar"><i style="width:${(QS.length-fLeft().length)/QS.length*100}%"></i></div>
 <div class="row sp" style="margin:10px 0 2px"><span class="m">${P0.t}</span>${f.pos>0?`<span class="lk2"${A('formPrevQ')}>‹ 上一题</span>`:''}</div>
 <div class="m" style="margin-bottom:6px">${P0.d}</div>
 <div class="fqbig">${Q[0]}</div>
 <span class="readme"${A('play')}><span class="pl">▶</span> 念给${S.call}听</span>
 <div class="opts3">${Q[1].map((o,k)=>`<div class="${a===k?'on':''}"${A('formAns',k)}><span class="rd${a===k?' on':''}"></span>${o}</div>`).join('')}</div>
-${a!==null?(v?`<div class="saysv"><div class="row sp"><span class="m">${SRC.self}${S.call}亲口说的</span>${VOICE('0:05','sm')}</div><div class="q" style="margin-top:6px">"${v}"</div></div>`:`<div class="saysv"><span class="m">${SRC.proxy}按${S.call}的意思点选 · 可以按住录下她的原话</span></div>`):`<div class="m" style="margin:10px 2px">${S.call}说完后，按住左下角录下来，或者直接点一个</div>`}`}};
-ACT.formAns=k=>{const f=S.form,q=QS[f.pos];f.ans[q.k][q.j]=k;f.v[q.k][q.j]='';fConf();f.final=0;render()};
+${v?`<div class="saysv"><div class="row sp"><span class="m">${SRC.self}${S.call}亲口说的</span>${VOICE('0:05','sm')}</div><div class="q" style="margin-top:6px">"${v}"</div>${a===null?'<div class="m" style="margin-top:6px">请照她说的，点上面一个选项</div>':''}</div>`:''}${a!==null?(v?'':`<div class="saysv"><span class="m">${SRC.proxy}按${S.call}的意思点选 · 可以按住录下她的原话</span></div>`):(v?'':`<div class="m" style="margin:10px 2px">${S.call}说完后，按住左下角录下她的原话，再照她说的点一个</div>`)}`}};
+ACT.formAns=k=>{const f=S.form,q=QS[f.pos];f.ans[q.k][q.j]=k;fConf();f.final=0;render()};
 ACT.formPrevQ=()=>{S.form.pos--;render(true)};
 ACT.formNextQ=()=>{const f=S.form,q=QS[f.pos];if(f.ans[q.k][q.j]===null){toast('先按'+S.call+'说的选一个');return}if(f.pos<QS.length-1){f.pos++;render(true)}else go('formrev')};
 SC.formrev={t:'念给妈妈听',under:'map',chain:[{n:'node',p:{i:1}},{n:'formintro',p:{}}],dt:()=>'生前预嘱 · 整份念给她听',desc:'全部问完后，把整份念给妈妈听一遍，哪里不对就点那一条回去改。她听完，按住底部按钮，请她说一句"这是我的意思"，这份就确认了。',
@@ -1266,7 +1277,7 @@ function perBook(){const it=bookItems('个人说明书');const cnt=s=>it.filter(
 <div class="lst">${LI('<div class="t">妈妈的健康背景</div><div class="m">诊断、过敏、在用药、医生</div>',CHEV,'<span class="ic">✚</span>',G('reg'))}</div>
 <div class="lst">${LI(`<div class="t">医疗意愿</div><div class="m">生前预嘱 ${mc} / 5 部分已确认</div>`,CHEV,'',G('sec',{s:'医疗意愿'}))}${PSEC.map(s=>LI(`<div class="t">${s}</div><div class="m">${cnt(s)?cnt(s)+' 条':'还没记'}</div>`,CHEV,'',G('sec',{s}))).join('')}</div>
 <span class="btn"${G('page1')}>导出一页纸</span><div class="lock">妈妈没同意给别人看的内容不在这里，她离开后也不交出去</div>`}
-function famBook(){const it=bookItems('家庭说明书');const done=S.nodes.filter(n=>n.st==='done').length;const by={};S.members.forEach(m=>by[m.n]=[0,0]);S.records.forEach(r=>{if(by[r.by])by[r.by][0]++});S.todos.forEach(t=>{if(t.done&&by[t.by])by[t.by][1]++});
+function famBook(){const it=bookItems('家庭说明书');const done=S.nodes.filter(n=>n.st==='done').length;const by={};S.members.forEach(m=>by[m.n]=[0,0]);S.records.forEach(r=>{if(by[r.by])by[r.by][0]++});S.todos.forEach(t=>{if(t.done&&!t.pv&&by[t.by])by[t.by][1]++});
  const sure=it.filter(x=>x.sec==='已确定'),todo=it.filter(x=>x.sec==='待商议'),things=it.filter(x=>x.sec==='物品清单');
  return `<div class="k tap"${G('map')}><div class="row sp"><span class="t">陪伴手记</span><span class="m">${done} / 10 做完了 ›</span></div><div class="segbar">${S.nodes.map(n=>`<i class="${n.st}"></i>`).join('')}</div></div>
 <div class="sec">已经说定的 ${sure.length}</div><div class="lst">${sure.length?sure.map(x=>LI(x.t,x.s?SRC[x.s]:'')).join(''):'<div class="li"><div class="grow m">还没有</div></div>'}</div>
