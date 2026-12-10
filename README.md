@@ -2,7 +2,7 @@
 
 可点击的照护者端 APP 原型，单个 HTML 文件，图片和图标都已打包在里面，不依赖任何外部资源。
 
-在线预览：开启 GitHub Pages 后，地址为 `https://<你的用户名>.github.io/<仓库名>/`
+[打开在线交互原型](https://zyue67655-design.github.io/shiguang-prototype/)
 
 本地预览：直接双击 `index.html` 用浏览器打开。
 
