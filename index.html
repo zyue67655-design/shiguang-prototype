@@ -447,6 +447,27 @@ body{margin:0;background:#E7E3D8;color:var(--ink);font-family:"PingFang SC","Hir
 .hbtn.gift{font-size:16px}.hbtn.gift em{font-size:12px}
 .map.full{margin:0 -16px -26px;border-radius:0;border:0;aspect-ratio:auto;height:calc(100% - 4px);min-height:640px;background-size:cover;background-position:center bottom}
 .xxtip{display:flex;gap:8px;align-items:flex-start;background:var(--lampbg);border-radius:12px;padding:9px 11px;font-size:12px;line-height:1.6;color:#6b5a2e;margin:10px 0 2px}.xxtip svg{flex:none;margin-top:3px;color:#b08a2e}
+.bknew{display:inline-block;margin-top:4px;font-size:11px;color:#fff;background:var(--red);border-radius:999px;padding:1px 8px}
+.btn.dis{opacity:.45}
+.steps2{padding:5px 8px;margin:0 0 10px;border-radius:12px}.stp2{flex-direction:row;justify-content:center;gap:5px}.stp2 b{width:18px;height:18px;font-size:10.5px}.stp2 span{font-size:12px}.stp2 em{font-size:11px}.steps2>i{flex:0 0 10px}
+.polar{background:#fff;padding:10px 10px 14px;border-radius:6px;box-shadow:0 4px 14px rgba(60,50,30,.12);transform:rotate(-.6deg)}
+.polar img,.polar .ph2{width:100%;height:220px;object-fit:cover;display:block;border-radius:2px}
+.pcap{padding:10px 4px 0}.pt{font-family:"Songti SC","STSong",serif;font-size:17px;font-weight:600}.psub{font-size:12.5px;color:var(--ink2);margin-top:2px}
+.pstory{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:15px;line-height:1.85;color:#3b3a34;margin-top:10px;padding-top:10px;border-top:1px dashed #E4DCC8}
+.pmeta{font-size:10.5px;color:var(--ink2);margin-top:8px;display:flex;align-items:center;gap:4px}
+.ptags{margin:12px 0 2px}
+.asub{display:flex;gap:0;overflow-x:auto;margin:-2px -16px 4px;padding:0 16px;scrollbar-width:none}.asub .chip{flex:none}
+.pthumb{width:46px;height:46px;border-radius:8px;background-size:cover;background-position:center;flex:none}
+.xxtip2{background:#fff;border-radius:14px;padding:14px;margin-top:6px;border:1px solid #ECE6D8}
+.xxh{display:flex;gap:12px;align-items:center;margin:14px 0 6px;padding:0;background:none;border:0;box-shadow:none}.xxh .lampc{box-shadow:none}
+.xxk{gap:8px}.xxc{flex:none;width:42%;scroll-snap-align:start;border-radius:16px;padding:11px 11px 10px;cursor:pointer;display:flex;flex-direction:column;gap:3px;min-height:118px}
+.xxc .t{font-size:13.5px;font-weight:600;line-height:1.4;margin-top:6px}.xxc .m{font-size:11.5px}.xxc .xxg{margin-top:auto;font-size:12px;color:var(--qing);font-weight:600;padding-top:6px}
+.xxt{font-size:10.5px;padding:1px 7px;border-radius:6px;background:rgba(255,255,255,.7)}.xxi{font-size:17px;color:var(--qing);display:flex}
+.xxc.c1{background:#E6EFE8}.xxc.c2{background:#FBF0DA}.xxc.c2 .xxi{color:#B0832E}.xxc.c3{background:#ECEEF4}.xxc.c3 .xxi{color:#5E6A8A}.xxc.c4{background:#F2ECE1}.xxc.c4 .xxi{color:#8A7550}
+.xxlast{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #ECE6D8;border-radius:14px;padding:10px 10px 10px 12px;cursor:pointer}.xxlast .ic{flex:none}.xxlast .grow{min-width:0}
+.xxq{display:flex;flex-wrap:wrap;gap:7px}.xxq span{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid #E6DFCF;border-radius:999px;padding:7px 12px;font-size:12.5px;cursor:pointer}.xxq svg{color:var(--qing);flex:none}
+.rmapb{position:relative;margin:-4px -16px 12px;cursor:pointer}.mapbg.mini{height:230px;margin:0}
+.rmapo{position:absolute;left:12px;right:12px;bottom:10px;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,.94);border-radius:14px;padding:9px 12px;box-shadow:0 4px 12px rgba(0,0,0,.08)}.rmapo b{font-size:14px}
 </style></head><body>
 <div class="wrap"><div class="nav"><h1>拾光回响</h1><div class="sub">照护者端 · 交互原型</div><div id="navl"></div></div>
 <div class="stage"><div class="phone" id="phone"></div></div>
@@ -615,11 +636,13 @@ const PHOTOS0=[
  {id:'couple',img:'couple',title:'西湖边的合影',sub:'刚结婚那年',ai:1,told:1,dur:'0:42',add:'0:12',adds:[{by:'王敏',r:'女儿',dur:'0:12',d:'12/6'}],tags:['人物','地点','老照片'],people:['王秀兰','王志明'],story:'1983 年刚结婚，爸爸借了单位的相机，非要妈妈站到柳树底下，拍了三回才拍好。那是妈妈第一次去西湖。'},
  {id:'kids',img:'kids',title:'孩子们小时候',sub:'三个孩子在老院子里',told:1,dur:'1:15',add:'',tags:['人物','老照片'],people:['王敏','王军'],story:'三个孩子小时候天天在院子里疯，老三最皮，爬树摔下来也不哭，拍拍土又上去了。'},
  {id:'cook',img:'cook',title:'外婆的藕夹',sub:'过年才做的一道菜',told:1,dur:'3:02',add:'0:20',adds:[{by:'王军',r:'儿子',dur:'0:20',d:'12/5'}],tags:['人物'],people:['王秀兰'],story:'藕夹要切得薄，夹肉不能多，面糊里加一个鸡蛋。妈妈说，过年炸一锅，邻居家孩子都闻着味儿来。'},
- {id:'watch',img:'watch',title:'上海牌手表',sub:'支边时攒钱买的',told:1,dur:'0:56',add:'',tags:['老照片'],people:['王秀兰'],story:'在新疆攒了一年的钱才买下这块表，一直戴到退休。妈妈说，以后留给小豆。'},
+ {id:'watch',img:'watch',title:'上海牌手表',sub:'支边时攒钱买的',teller:{n:'王敏'},nod:1,told:1,dur:'0:56',add:'',tags:['老照片'],people:['王秀兰'],story:'在新疆攒了一年的钱才买下这块表，一直戴到退休。妈妈说，以后留给小豆。'},
  {id:'room',img:'room',title:'学校的老宿舍',sub:'刚当老师时住的地方',told:1,dur:'2:10',add:'',tags:['地点','老照片'],people:[],story:'学校分的宿舍只有一间，冬天漏风，可那是妈妈第一次有了自己的屋子，她在窗台上养了一盆吊兰。'},
  {id:'u1',img:'',bg:'#DDD5C2',title:'还没讲过的照片',sub:'讲完后小小起名字',gen:['老师们的合影','二十三岁那年'],told:0,dur:'',add:'',tags:['人物','老照片'],people:[],tell:'这是我们学校老师的合影，前排左边第二个就是我，那年才二十三。',story:''},
  {id:'u2',img:'',bg:'#E3DCCB',title:'还没讲过的照片',sub:'讲完后小小起名字',gen:['老家的院子','小时候天天打水'],told:0,dur:'',add:'',tags:['地点'],people:[],tell:'这是老家的院子，后来拆了。院里那口井，我小时候天天去打水。',story:''}
 ];
+const PMETA={couple:{per:'成家',y:'1983',pl:'杭州西湖'},kids:{per:'成家',y:'1970 年代',pl:'老家院子'},cook:{per:'退休以后',y:'每年过年',pl:'家里厨房'},watch:{per:'年轻时',y:'1965',pl:'新疆'},room:{per:'参加工作',y:'1968',pl:'学校宿舍'},u1:{per:'参加工作',y:'',pl:'学校'},u2:{per:'小时候',y:'',pl:'老家院子'}};
+const PM=x=>PMETA[x.id]||{};
 const BOOK6=[
  {k:'封面',h:'王家的家风小书',b:'勤 · 俭 · 和',f:'王秀兰 讲述 · 家人一起整理'},
  {k:'第一页',h:'做人',b:'"做人先把饭做熟，把话说软。"',f:'—— 王秀兰，讲于 12 月 3 日'},
@@ -675,6 +698,8 @@ function init(){
   members:[{n:'王敏',r:'女儿',role:'主照护者',av:'敏',tel:'138 0013 2210'},{n:'王志明',r:'老伴',role:'协管',av:'明',tel:'139 2216 0563'},{n:'王军',r:'儿子 · 在上海',role:'家人',av:'军',tel:'137 1188 4402'},{n:'小豆',r:'外孙',role:'还没加入',av:'豆',tel:''}],
   records:[{d:'12/7',t:'20:10',by:'王敏',pain:1,sleep:1,mood:1,obs:[],note:''},{d:'12/8',t:'21:02',by:'王敏',pain:1,sleep:0,mood:1,obs:['吃得下'],note:''},{d:'12/9',t:'19:40',by:'王志明',pain:2,sleep:1,mood:2,obs:['嘴干'],note:''},{d:'今天',t:'06:40',by:'王志明',pain:1,sleep:2,mood:1,obs:['嘴干'],note:'夜里醒了两次，说口干，喂了几口温水又睡了'},{d:'今天',t:'09:30',by:'王敏',pain:1,sleep:1,mood:1,obs:['嘴干'],note:'接班时她精神还行，早上说想吃老家的藕夹'}],
   alert:null,
+  bookConf:'12/8 20:14',
+  bookPend:[{i:4,o:'p',t:'怕冷，被子要厚一点，脚底放个暖水袋',d:'个人说明书 · 照护偏好',s:'self',by:'王敏',when:'12/9 21:10'},{i:2,o:'p',t:'想再去一次公园看菊花',d:'个人说明书 · 心愿',s:'self',by:'王志明',when:'今天 10:20'},{i:6,o:'fam',t:'下周日全家再商量一次鼻饲的事',d:'家庭说明书 · 待商议',s:'',by:'王敏',when:'今天 11:05'}],
   todos:[{id:1,t:'取止痛药',when:'明天',from:'和小小聊',done:false},{id:2,t:'周四学做藕夹',when:'周四',from:'一起完成小小的心愿',done:false},{id:3,t:'把商量好的结论发给王军',when:'',from:'和家人好好沟通商量',done:false},{id:6,t:'周五下午给自己约个按摩',when:'周五',from:'说说心里话',done:false,pv:1},{id:4,t:'缴纳住院押金',when:'',from:'',done:true,by:'王军'},{id:5,t:'买护理垫',when:'',from:'',done:true,by:'王敏'}],
   msgs:[{t:'待办',m:'王军 做完了：缴纳住院押金',go:'todo',read:0,time:'14:30'},{t:'拾光碎片',m:'王军 上传了 2 张老照片',go:'album',read:0,time:'昨天'},{t:'家庭说明书',m:'新确定了 2 件事',go:'book',p:{seg:1},read:1,time:'12/8'},{t:'一页纸',m:'王敏 发送了护工版',go:'book',read:1,time:'12/6'},{t:'家人加入',m:'王军 加入了家庭',go:'family',read:1,time:'12/4'}],
   nodes:NS.map((n,k)=>({st:nodeSt[k],tries:n.tries.map((x,j)=>j<n.done),saved:(n.rec&&nodeSt[k])?n.rec.items.map(x=>x.slice()):[],more:false})),
@@ -710,13 +735,13 @@ let phone,screenEl,micState={on:false,busy:false};
 function cur(){return stack[stack.length-1]}
 function closeSheet(){const b=document.getElementById('sheetbox');if(b)b.innerHTML=''}
 function enter(n,p){const s=SC[n];if(s.enter)s.enter(p||{})}
-function go(n,p={}){if(!SC[n]){console.error('缺少页面 '+n);return}const c=cur();if(c&&c.n==='home'&&S.fresh)S.fresh=false;closeSheet();enter(n,p);stack.push({n,p});render(true)}
+function go(n,p={}){if(!SC[n]){console.error('缺少页面 '+n);return}if(n==='book'&&!p.ok&&S.bookPend&&S.bookPend.length){bookGate(p);return}const c=cur();if(c&&c.n==='home'&&S.fresh)S.fresh=false;closeSheet();enter(n,p);stack.push({n,p});render(true)}
 function replace(n,p={}){closeSheet();enter(n,p);stack[stack.length-1]={n,p};render(true)}
 function back(){closeSheet();if(stack.length>1)stack.pop();const c=cur();if(SC[c.n].reenter)SC[c.n].reenter(c.p);render(true)}
 function tab(n){if(n==='xx'){closeSheet();if(!S.xxCur||!getConv(S.xxCur)||hasUser(getConv(S.xxCur)))newFree();go('xx');return}if(cur().n==='home'&&S.fresh&&n!=='home')S.fresh=false;closeSheet();enter(n,{});stack=[{n,p:{}}];render(true)}
 function popTo(n,fallback){const k=stack.map(x=>x.n).lastIndexOf(n);closeSheet();if(k>=0){stack=stack.slice(0,k+1);const c=cur();if(SC[c.n].reenter)SC[c.n].reenter(c.p)}else{stack=fallback||[{n,p:{}}]}render(true)}
 function baseStack(n){const u=SC[n].under||'home';return isTab(u)?[{n:u,p:{}}]:baseStack(u).concat([{n:u,p:{}}])}
-function jump(n,p={}){closeSheet();if(SC[n].ob){stack=(SC[n].chain||[]).concat([{n,p}])}else{S.fresh=false;const u=SC[n].under;stack=isTab(n)?[{n,p}]:baseStack(n);if(!isTab(n)){if(SC[n].chain)SC[n].chain.forEach(x=>stack.push(x));stack.push({n,p})}}enter(n,p);render(true)}
+function jump(n,p={}){if(n==='book'&&!p.ok&&S.bookPend&&S.bookPend.length){stack=baseStack('book');render(true);bookGate(p);return}closeSheet();if(SC[n].ob){stack=(SC[n].chain||[]).concat([{n,p}])}else{S.fresh=false;const u=SC[n].under;stack=isTab(n)?[{n,p}]:baseStack(n);if(!isTab(n)){if(SC[n].chain)SC[n].chain.forEach(x=>stack.push(x));stack.push({n,p})}}enter(n,p);render(true)}
 function header(s,p){
  const h=s.hd?s.hd(p):{};const t=h.t!==undefined?h.t:(s.t||'');
  const l=h.l!==undefined?h.l:(stack.length>1?'<span class="bk" data-back="1">‹</span>':'');
@@ -750,7 +775,7 @@ ACT.inviteDo=m=>{closeSheet();toast(m)};
 ACT.edit=a=>sheet(`<div class="sh">${a.title}</div><textarea id="edt" rows="4">${a.v}</textarea><span class="btn"${A(a.save,a.key)}>保存</span><span class="btn2"${A('closeSheet')}>取消</span>`);
 
 // 说话按钮
-const COMPOSE=m=>{S.cmp=S.cmp||{v:''};return `${m.primary?`<div class="cmpact"><span class="chip on"${A(m.primary[1])}>${m.primary[0]}</span></div>`:''}<div class="compose${S.cmp.v?' has':''}"><input data-bind="cmp.v" value="${S.cmp.v.replace(/"/g,'&quot;')}" placeholder="输入文字，或按住话筒说话" enterkeyhint="send"><span class="csend"${A('cmpSend')}>发送</span><span class="cmic" data-mic="1">${MICI}</span></div>`};
+const COMPOSE=m=>{S.cmp=S.cmp||{v:''};return `${m.primary?`<div class="cmpact"><span class="chip on"${A(m.primary[1])}>${m.primary[0]}</span></div>`:''}<div class="compose${S.cmp.v?' has':''}"><input data-bind="cmp.v" value="${S.cmp.v.replace(/"/g,'&quot;')}" placeholder="${m.ph||'输入文字，或按住话筒说话'}" enterkeyhint="send"><span class="csend"${A('cmpSend')}>发送</span><span class="cmic" data-mic="1">${MICI}</span></div>`};
 ACT.cmpSend=()=>{const v=(S.cmp&&S.cmp.v||'').trim();if(!v){toast('先输入几个字，或按住话筒说话');return}const c=cur(),s=SC[c.n];const m=typeof s.mic==='function'?s.mic(c.p):s.mic;S._typed=v;S.cmp.v='';m.run(c.p);S._typed=null;if(cur()===c)render()};
 function micDown(el){if(el.classList.contains('cmic')){if(micState.busy)return;micState.on=true;el.classList.add('on');const b=el.closest('.compose');b.classList.add('lis');b.querySelector('input').placeholder='正在听，松开发送';return}if(micState.busy)return;micState.on=true;el.classList.add('on');el.innerHTML=el.classList.contains('mic2')?'<i></i> 松开结束':'<i></i> 正在听 · 松开结束'}
 function micUp(el){if(!micState.on)return;micState.on=false;micState.busy=true;el.classList.remove('on');if(el.classList.contains('cmic')){el.closest('.compose').querySelector('input').placeholder='小小在听…'}else el.innerHTML=el.classList.contains('mic2')?'… 整理中':'… 小小在整理';setTimeout(()=>{micState.busy=false;const c=cur(),s=SC[c.n];const m=s.mic?(typeof s.mic==='function'?s.mic(c.p):s.mic):null;if(m&&m.run){m.run(c.p);if(cur()===c)render()}else render()},450)}
@@ -980,23 +1005,22 @@ const openConv=c=>c.kind==='node'?G('nchat',{i:c.i,cid:c.id}):G('chat',{cid:c.id
 const lastLine=c=>{const m=(c.kind==='node'?c.rec.msgs:c.msgs).filter(x=>x.w!=='s');const x=m[m.length-1];return x?(x.w==='u'?'我：':'小小：')+x.t:''};
 const SUGS=[['pain','__疼了怎么办？','alert'],['card','__说不想拖累我们，怎么接？','jf'],['hand','我想找人周末替我半天','hand'],['story','想让__讲讲老照片','frag'],['todo','帮我记个待办','list'],['talk','最近有点累，想说说','lamp']];
 const SUGRE={talk:'辛苦了。照顾家人这么久，累是正常的，不用硬撑。今天最累的是哪一刻？',todo:'好，要记什么事，跟我说一句就行。比如"明天九点陪妈妈复诊"。'};
-const XXCARDS=()=>[['日报',S.call+'今天还算平稳','夜里口干、想吃藕夹，聊聊怎么照顾','home',{m:'day'}],['情绪','您连着 3 晚没睡够','只有您能看到，说说心里话','lamp',{m:'talk'}],['沟通',HOW[1][0][0],'她这样说的时候，怎么接','jf',{m:'card',seg:1,k:0}],['观察与照护','吃不下的时候','怎么做能让她舒服一点','help',{m:'card',seg:0,k:0}]];
+const XXCARDS=()=>[['日报',S.call+'今天还算平稳','夜里口干、想吃藕夹','home',{m:'day'},'c1'],['情绪','您连着 3 晚没睡够','只有您能看到','lamp',{m:'talk'},'c2'],['沟通',HOW[1][0][0].replace('当妈妈说',''),'她这样说时怎么接','jf',{m:'card',seg:1,k:0},'c3'],['观察与照护','吃不下的时候','怎么让她舒服一点','help',{m:'card',seg:0,k:0},'c4']];
 ACT.xxCard=a=>{const c=getConv(S.xxCur)||newFree();const d=CT[a.m];const p={seg:a.seg,k:a.k};c.kind=a.m;c.p=p;c.topic=ctT(d,p);c.from='今日卡片';c.ic=d.ic;c.msgs.push({w:'x',t:d.first(p)});c.step=0;S.chat[c.id]=c.msgs;touch(c);render()};
 function newFree(){const c={id:nid(),kind:'free',topic:'新对话',from:'小小',ic:'lamp',when:'今天 '+now(),step:0,msgs:[]};S.pending=c;S.xxCur=c.id;return c}
 const hasUser=c=>c.msgs.some(m=>m.w==='u');
 function chatView(c){const m=c.id;
- if(c.kind==='free'&&!hasUser(c))return `<div class="xxw"><div class="lampc big">${ICON.lamp}</div><div class="big2" style="margin-top:12px">${greet()}，${S.me}</div><div class="m" style="margin-top:4px;line-height:1.7">我是小小。照顾${S.call}的事、您自己的心事，<br>都可以跟我说。打字或按住话筒都行。</div></div>
-<div class="xxtip">${ICON.mic}<div>不用选，直接说就行。说到${S.call}疼了、要办的事、想找人帮忙，小小会自己接上对应的话题。</div></div>
-<div class="sec">接着今天的卡片聊</div><div class="lst">${XXCARDS().map(x=>LI(`<div class="row" style="gap:6px"><span class="ftag">${x[0]}</span><span class="t">${x[1]}</span></div><div class="m" style="margin-top:2px">${x[2]}</div>`,CHEV,`<span class="ic">${ICON[x[3]]}</span>`,A('xxCard',x[4]))).join('')}</div>
-${(()=>{const L=convs().filter(v=>v.id!==c.id&&!(v.kind==='node'&&v.saved));const v=L[0];return v?`<div class="sec">上次聊到一半</div><div class="lst">${LI(`<div class="row sp"><span class="t">${v.topic}</span><span class="m">${v.when}</span></div><div class="m clamp1">${lastLine(v)}</div>`,CHEV,`<span class="ic">${ICON[v.ic]||ICON.comm}</span>`,openConv(v))}</div>`:''})()}
-<div class="sec">常问的</div><div class="sug">${SUGS.map(x=>`<div${A('xxSug',x[0])}><span>${ICON[x[2]]}</span>${x[1].replace('__',S.call)}</div>`).join('')}</div>`;
+ if(c.kind==='free'&&!hasUser(c))return `<div class="xxh"><div class="lampc">${ICON.lamp}</div><div class="grow"><div class="big2">${greet()}，${S.me}</div><div class="m" style="margin-top:2px">${S.call}的事、您自己的心事，直接说就行</div></div></div>
+<div class="row sp"><div class="sec">今天的卡片</div><span class="m">点一张接着聊</span></div><div class="kc xxk">${XXCARDS().map(x=>`<div class="xxc ${x[5]}"${A('xxCard',x[4])}><div class="row sp"><span class="xxt">${x[0]}</span><span class="xxi">${ICON[x[3]]}</span></div><div class="t">${x[1]}</div><div class="m">${x[2]}</div><div class="xxg">聊聊 ›</div></div>`).join('')}</div>
+${(()=>{const L=convs().filter(v=>v.id!==c.id&&!(v.kind==='node'&&v.saved));const v=L[0];return v?`<div class="sec">接着上次</div><div class="xxlast"${openConv(v)}><span class="ic">${ICON[v.ic]||ICON.comm}</span><div class="grow"><div class="row sp"><span class="t">${v.topic}</span><span class="m">${v.when}</span></div><div class="m clamp1">${lastLine(v)}</div></div><span class="chip on">继续</span></div>`:''})()}
+<div class="sec">常问的</div><div class="xxq">${SUGS.map(x=>`<span${A('xxSug',x[0])}>${ICON[x[2]]}${x[1].replace('__',S.call)}</span>`).join('')}</div>`;
  return `${c.kind!=='free'?`<div class="topicb"><span class="ftag">${c.from}</span><b>${c.topic}</b>${c.kind==='talk'?'<span class="m">仅自己可见</span>':''}</div>`:''}`+c.msgs.map((b,k)=>b.w==='s'?`<div class="sysm">${b.t}</div>`:`<div class="bub ${b.w}">${b.t}${b.todo?`<div class="tcard"><div class="t">${b.todo.t}</div><div class="m">${b.todo.when} · 提前 1 小时提醒</div>${b.todo.st==='saved'?`<div class="ok">✓ 已记为待办${b.todo.pv?'<span class="pv">只自己看</span>':''}</div>`:b.todo.st==='no'?'<div class="m">好的，不记了</div>':`${VIS(b.todo.pv,'tdVis',{m,k})}<div class="row" style="gap:6px;margin-top:6px"><span class="chip on"${A('tdSave',{m,k})}>记下</span><span class="chip"${A('tdEdit',{m,k})}>改一改</span><span class="chip"${A('tdNo',{m,k})}>不用</span></div>`}</div>`:''}${b.chips&&!b.picked?`<div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap">${b.chips.map((x,j)=>`<span class="chip on"${A('chatChip',{m,k,j})}>${x[0]}</span>`).join('')}</div>`:''}</div>`).join('')}
 function chatSay(c){if(c.kind==='free'){const k=S._typed?routeTopic(S._typed):'talk';const t=S._typed||'';const p=k==='card'?{seg:/吃/.test(t)?0:1,k:0}:{};const d=CT[k];c.kind=k;c.p=p;c.topic=ctT(d,p);c.from='小小';c.ic=d.ic;if(k==='talk')c.msgs.push({w:'x',t:CT.talk.first()});else c.msgs.push({w:'s',t:'小小接上了话题：'+c.topic})}const L0=CT[c.kind].L;const L=typeof L0==='function'?L0(c):L0;const i=c.step;const s=i<L.length?L[i]:['今天就先聊到这儿。','好。这段对话会一直留在"历史"里，想接着聊的时候点进来就行。'];c.step++;c.msgs.push({w:'u',t:S._typed||s[0]});c.msgs.push({w:'x',t:s[1],chips:s[2],todo:s[3]?{...s[3],st:''}:null});S.chat[c.id]=c.msgs;touch(c)}
 const XHD=()=>({l:`<span class="bk" data-back="1">‹</span><span class="hbtn"${G('xxhist')}>${ICON.list}<em>历史</em></span>`,t:'小小',r:`<span class="hbtn"${A('xxNew')}>＋<em>新对话</em></span>`});
-SC.xx={t:'小小',bottom:1,dt:()=>'小小 · 对话',desc:'点底部中间的"小小"，打开一个全屏的对话页（底部导航收起，左上角 ‹ 返回）。下面是输入栏：可以打字发送，也可以按住右边的话筒说话。新对话先给几个"可以这样问我"的话题，点一个就开始聊，也可以直接按住说。左上角"历史"能看到聊过的所有对话，点进去接着聊；右上角"新对话"随时开一个新的。从首页、陪伴手记、疼痛提醒、搭把手等地方进来，会开启对应的话题。',
+SC.xx={t:'小小',bottom:1,dt:()=>'小小 · 对话',desc:'点底部中间的"小小"，打开一个全屏的对话页（底部导航收起，左上角 ‹ 返回）。下面是输入栏：可以打字发送，也可以按住右边的话筒说话。新对话页从上到下：问候；今天的四张卡片（日报、情绪、沟通、观察与照护，左右滑，点一张接着聊）；上次没聊完的一条，点"继续"；常问的几句。也可以不选，直接说，小小会自己接上对应的话题。左上角"历史"能看到聊过的所有对话，点进去接着聊；右上角"新对话"随时开一个新的。从首页、陪伴手记、疼痛提醒、搭把手等地方进来，会开启对应的话题。',
  enter:()=>{if(!S.xxCur||!getConv(S.xxCur))newFree()},
  hd:XHD,
- mic:()=>({compose:1,run:()=>{const c=getConv(S.xxCur)||newFree();chatSay(c)}}),
+ mic:()=>({compose:1,ph:(()=>{const c=getConv(S.xxCur);return c&&c.kind==='free'&&!hasUser(c)?'直接说，比如：妈妈刚才疼得厉害':''})(),run:()=>{const c=getConv(S.xxCur)||newFree();chatSay(c)}}),
  body:()=>chatView(getConv(S.xxCur)||newFree())};
 ACT.xxSug=k=>{const c=getConv(S.xxCur)||newFree();const d=CT[k];const x=SUGS.find(s=>s[0]===k);c.kind=k;c.p=k==='card'?{seg:1,k:0}:{};c.topic=ctT(d,c.p);c.from='小小';c.ic=d.ic;c.msgs.push({w:'u',t:x[1].replace('__',S.call)});if(SUGRE[k]){c.msgs.push({w:'x',t:SUGRE[k]});c.step=0}else{const s=(typeof d.L==='function'?d.L(c):d.L)[0];c.msgs.push({w:'x',t:s[1],chips:s[2],todo:s[3]?{...s[3],st:''}:null});c.step=1}S.chat[c.id]=c.msgs;touch(c);render()};
 ACT.xxNew=()=>{const c=S.xxCur&&getConv(S.xxCur);if(cur().n==='xx'&&c&&!hasUser(c)){toast('已经是新对话了');return}newFree();if(cur().n==='xx'){render(true)}else popTo('xx',baseStack('xx').concat([{n:'xx',p:{}}]));toast('开了一个新对话')};
@@ -1121,7 +1145,7 @@ SC.node={t:'陪伴手记',under:'map',hd:p=>({r:GIFT(p.i)}),dt:p=>NS[p.i].name,d
  cta:p=>p.i===1?{label:'和'+S.call+'一起填生前预嘱',x:G('formintro')}:{label:'和小小聊聊这件事',x:G('nchat',{i:p.i}),icon:ICON.lamp},
  body:p=>{const n=NS[p.i],st=node(p.i);
  return `<div class="nhero"><img src="${IMG['n'+p.i]}"><div class="grow"><div class="big2">${n.name}</div><div class="row" style="gap:6px;margin-top:4px;flex-wrap:wrap"><span class="m">${STI[st.st]} ${st.st==='done'?'做完了':st.st==='half'?'正在做':'还没开始'}</span>${TAGN[n.tag]}</div></div></div>
-<div class="q intro2">${n.intro}</div>${stepStrip(p.i)}
+${stepStrip(p.i)}<div class="q intro2">${n.intro}</div>
 <div class="row sp"><div class="sec">先读一读</div><span class="lk2"${G('nk',{i:p.i,k:0})}>全部 ${n.cards.length} 张 ›</span></div>
 <div class="kc mkc">${n.cards.map((c,k)=>`<div class="mk2${st.read[k]?' rd2':''}"${G('nk',{i:p.i,k})}><div class="row sp"><span class="kn2">${k+1}</span>${st.read[k]?'<span class="rdt">✓ 读过</span>':''}</div><div class="t">${c[0]}</div><div class="m clamp">${c[1]}</div>${c[2]?`<div class="att2">${ATT[c[2][0]]}</div>`:''}</div>`).join('')}</div>
 <div class="row sp"><div class="sec">可以试试</div><span class="m">做了 ${st.tries.filter(x=>x).length} / ${n.tries.length}</span></div>
@@ -1153,8 +1177,8 @@ ACT.itEdit=k=>{S._it={k,v:S.rec.items[k].t};sheet(`<div class="sh">改一改这�
 ACT.itSave=()=>{const v=(S._it.v||'').trim();if(!v){toast('不能为空');return}const x=S.rec.items[S._it.k];x.t=v;x.ed=1;x.on=1;closeSheet();render();toast('改好了')};
 ACT.recTog=k=>{const x=S.rec.items[k];x.on=x.on?0:1;render()};
 ACT.nsumSave=()=>{const r=S.rec,st=node(r.i);const ok=r.items.filter(x=>x.on);if(!ok.length){toast('至少留一条');return}
- st.logs.push({d:'今天',t:now(),by:S.me,who:r.who,dur:r.dur,items:ok.map(x=>({o:x.o,t:x.t,d:x.d,s:x.s})),utt:r.utt.slice()});ok.forEach(x=>st.saved.push([x.o,x.t,x.d,x.s]));if(!st.st)st.st='half';setNodeSt(r.i);r.msgs.push({w:'s',t:'已整理成 '+ok.length+' 条要点，存进这件事的记录'});r.items=[];const cv=getConv(r.cid);if(cv){cv.saved=1;touch(cv)}
- popTo('node',[{n:'map',p:{}},{n:'node',p:{i:r.i}}]);toast('已存进这件事的记录');setTimeout(()=>{const e=document.querySelector('.olc');if(e){e.scrollIntoView({behavior:'smooth',block:'start'});e.classList.add('flash')}},120)};
+ st.logs.push({d:'今天',t:now(),by:S.me,who:r.who,dur:r.dur,items:ok.map(x=>({o:x.o,t:x.t,d:x.d,s:x.s})),utt:r.utt.slice()});ok.forEach(x=>{if(/^(个人|家庭)说明书/.test(x.d))S.bookPend.push({i:r.i,o:x.o,t:x.t,d:x.d,s:x.s,by:S.me,when:'今天 '+now()});else st.saved.push([x.o,x.t,x.d,x.s])});if(!st.st)st.st='half';setNodeSt(r.i);r.msgs.push({w:'s',t:'已整理成 '+ok.length+' 条要点，存进这件事的记录'});r.items=[];const cv=getConv(r.cid);if(cv){cv.saved=1;touch(cv)}
+ popTo('node',[{n:'map',p:{}},{n:'node',p:{i:r.i}}]);toast(S.bookPend.length?'已存进这件事的记录；要进说明书的，打开说明书时再确认':'已存进这件事的记录');setTimeout(()=>{const e=document.querySelector('.olc');if(e){e.scrollIntoView({behavior:'smooth',block:'start'});e.classList.add('flash')}},120)};
 SC.nlog={t:'一次聊天的记录',under:'map',dt:p=>'记录 · '+NS[p.i].name,desc:'某一次和小小聊的记录：要点、原声、说的原话都在这里。原话和原声不能改。',
  body:p=>{const l=node(p.i).logs[p.k];if(!l)return '<div class="empty">这条记录不在了</div>';return `<div class="olc"><div class="row sp"><div class="olt">${NS[p.i].name}</div><span class="m">${l.d} ${l.t}</span></div><div class="m" style="margin:2px 0 8px">${l.by} · ${WHO3[l.who]}</div>${VOICE(l.dur)}
 <div class="ol"><div class="olh"><span>${ICON.comm}</span>要点</div><ul class="tk">${l.items.map(x=>`<li>${OWN[x.o]}${x.t}${x.s?' '+SRC[x.s]:''}<div class="dest">在：${x.d}</div></li>`).join('')}</ul></div>
@@ -1215,21 +1239,41 @@ SC.story={t:'',under:'help',chain:[{n:'river',p:{}}],dt:p=>S.river[p.k].topics[p
 SC.tell={t:'讲讲这段',under:'help',chain:[{n:'river',p:{}}],dt:p=>'讲述 · '+S.river[p.k].topics[p.j].t,desc:'把手机放在妈妈身边，小小提一个问题，按住录下她讲的。讲完就归进拾光长河。',
  mic:p=>({label:'按住录下妈妈讲的',run:()=>{const r=S.river[p.k],t=r.topics[p.j];t.told=1;t.story=t.tell;t.dur='1:'+String(10+p.j*7).padStart(2,'0');const all=r.topics.every(x=>x.told);back();toast(all?`「${r.n}」这一章讲完了`:'讲完了，已经放进拾光长河')}}),
  body:p=>{const t=S.river[p.k].topics[p.j];return `<div class="bub x" style="margin-top:8px">跟我讲讲「${t.t}」吧，想到哪儿说到哪儿。</div><div class="empty">把手机放在妈妈身边，按住下面的按钮</div>`}};
-SC.album={t:'拾光碎片',under:'help',desc:'一张张照片和背后的小故事。右上角"＋"添加照片，纸质老照片可以直接翻拍。',
- hd:()=>({r:`<span class="hlink big"${G('camera')}>＋</span>`}),
- body:()=>{const tags=['最新','人物','地点','老照片'];const L=S.photos.filter(x=>S.albumSeg===0||x.tags.includes(tags[S.albumSeg]));const t=L.filter(x=>x.told),u=L.filter(x=>!x.told);
+const ATAG=['最新','人物','时间','地点','老照片'];
+const asub=k=>{const P=S.photos;if(k===1)return [...new Set(P.flatMap(x=>x.people))];if(k===2)return ['小时候','年轻时','参加工作','成家','退休以后'].filter(v=>P.some(x=>PM(x).per===v));if(k===3)return [...new Set(P.map(x=>PM(x).pl).filter(Boolean))];return []};
+SC.album={t:'拾光碎片',under:'help',desc:'一张张照片和背后的小故事。上面按人物、时间、地点、老照片分，点一类还能再细分。右上角放大镜可以说一句话找照片，比如"西湖边和爸爸那张"；"＋"添加照片，纸质老照片可以直接翻拍。',
+ hd:()=>({r:`<span class="hbtn"${G('psearch')}><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><em>找照片</em></span><span class="hlink big"${G('camera')}>＋</span>`}),
+ body:()=>{const sg=S.albumSeg||0,sub=asub(sg),sv=S.albumSub;let L=S.photos.filter(x=>sg===0||(sg===1?x.people.length:sg===2?PM(x).per:sg===3?PM(x).pl:x.tags.includes('老照片')));
+ if(sv)L=L.filter(x=>sg===1?x.people.includes(sv):sg===2?PM(x).per===sv:PM(x).pl===sv);const t=L.filter(x=>x.told),u=L.filter(x=>!x.told);
  const cell=x=>`<div style="${x.img?`background-image:url(${IMG[x.img]})`:`background:${x.bg}`}"${G('photo',{id:x.id})}>${x.img?'':`<span class="ph1">${x.title}</span>`}${x.dur?`<i>${x.dur}</i>`:''}</div>`;
- return `${SEG(tags,S.albumSeg,'albumSeg')}<div class="sec">已讲述 ${t.length}</div><div class="ag">${t.map(cell).join('')}</div><div class="sec">待讲述 ${u.length}</div><div class="ag">${u.map(cell).join('')}<div class="addc"${G('camera')}>＋</div></div>`}};
-ACT.albumSeg=k=>{S.albumSeg=k;render()};
-SC.photo={t:'照片详情',under:'help',chain:[{n:'album',p:{}}],dt:p=>photo(p.id).title,desc:p=>photo(p.id).told?'原声分两类：妈妈讲的、亲友补充的。每段补充都写着是谁说的：默认是登录这部手机的人，旁边换了别的亲友在讲，录之前在"谁来补充"里点一下。下面一小段故事是小小把几段合起来整理的。':'这张还没讲过。下次在妈妈身边时，按住录下她讲的。',
- mic:p=>{const x=photo(p.id);return x.told?{label:x.add?'按住再补充一段':'按住补充一段',run:()=>{const w=phWho();x.adds=x.adds||[];x.adds.push({by:w.n,r:w.r,dur:'0:15',d:'今天'});x.add=x.add||'0:15';render();toast('已补充，记在「'+w.n+'」名下')}}:{label:'按住录下妈妈讲的',run:()=>{x.told=1;x.dur='0:48';x.story=x.tell;if(x.gen){x.title=x.gen[0];x.sub=x.gen[1]}x.ai=1;toast('讲完了，小小起好了名字，不合适可以改')}}},
- body:p=>{const x=photo(p.id);return `<div class="pframe">${x.img?`<img src="${IMG[x.img]}">`:`<div class="ph2" style="background:${x.bg}">${x.title}</div>`}<div class="row sp" style="margin-top:8px;align-items:flex-start"><div class="grow"><div class="t">${x.title}${x.ai?' <span class="pen">✎</span>':''}</div><div class="m">${x.sub}</div></div>${x.told?`<span class="edi"${A('phEdit',x.id)}>改</span>`:''}</div>${x.ai?`<div class="m" style="margin-top:4px;font-size:11px">名字和一句话是小小根据讲述起的</div>`:''}</div>
-${x.told?`<div class="sec">妈妈讲的 ${SRC.self}</div>${VOICE(x.dur)}${(x.adds||[]).length?`<div class="sec">亲友补充 ${SRC.add}</div>${x.adds.map(a=>`<div class="addby"><span class="av sm">${a.by.slice(-1)}</span><b>${a.by}</b><span class="m">${a.r} · ${a.d}</span></div>${VOICE(a.dur,'lampv')}`).join('')}`:''}
-<div class="whobar" style="margin-top:12px"><span class="m">谁来补充</span>${PHWHO().map((w,k)=>`<span class="chip${(S.phWho||0)===k?' on':''}"${A('phWhoSet',k)}>${w.n}${k===0?'（我）':''}</span>`).join('')}</div><div class="m" style="margin:-2px 2px 0;font-size:11px">默认记在登录这部手机的人名下；旁边是别的亲友在讲，先点一下换人</div><div class="sec">这张照片的故事 ${SRC.ai}</div><div class="k" style="font-size:14px;line-height:1.8;margin-bottom:0">${x.story}</div>${AIN('小小整理，原话以原声为准')}`:'<div class="empty">还没讲过</div>'}
-${x.people.length?`<div class="sec">照片里的人</div><div>${x.people.map(n=>`<span class="tagp">${n}</span>`).join('')}</div>`:''}`}};
+ return `${SEG(ATAG,sg,'albumSeg')}${sub.length?`<div class="asub">${['全部',...sub].map(v=>`<span class="chip${(sv||'全部')===v?' on':''}"${A('albumSub',v)}>${v}</span>`).join('')}</div>`:''}<div class="sec">已讲述 ${t.length}</div><div class="ag">${t.map(cell).join('')}</div>${u.length||sg===0?`<div class="sec">待讲述 ${u.length}</div><div class="ag">${u.map(cell).join('')}<div class="addc"${G('camera')}>＋</div></div>`:''}`}};
+ACT.albumSub=v=>{S.albumSub=v==='全部'?null:v;render()};
+ACT.albumSeg=k=>{S.albumSeg=k;S.albumSub=null;render()};
+SC.photo={t:'照片详情',under:'help',chain:[{n:'album',p:{}}],dt:p=>photo(p.id).title,desc:p=>photo(p.id).told?'照片、名字、一句话和故事做成一张拍立得。下面是原声：妈妈讲的（或家人替她讲的），和亲友的补充，每段都写着是谁说的。':'这张还没讲过。妈妈能说，就请她讲；说话不方便，家人对着照片讲，讲完念给她听，她点头就算认可。',
+ mic:p=>{const x=photo(p.id);if(x.told)return {label:x.add?'按住再补充一段':'按住补充一段',run:()=>{const w=phWho();x.adds=x.adds||[];x.adds.push({by:w.n,r:w.r,dur:'0:15',d:'今天'});x.add=x.add||'0:15';render();toast('已补充，记在「'+w.n+'」名下')}};
+  const k=S.phTeller||0,T=TELLER()[k];return {label:k===0?'按住录下'+S.call+'讲的':'按住录下'+(k===1?'我':'亲友')+'讲的',run:()=>{x.told=1;x.dur='0:48';x.story=x.tell;x.teller=k===0?null:{n:T.n};x.nod=0;if(x.gen){x.title=x.gen[0];x.sub=x.gen[1]}x.ai=1;render();toast(k===0?'讲完了，小小起好了名字，不合适可以改':'讲完了。念给'+S.call+'听听，她点头就点"认可"')}}},
+ body:p=>{const x=photo(p.id),m=PM(x);
+ const pol=`<div class="polar">${x.img?`<img src="${IMG[x.img]}">`:`<div class="ph2" style="background:${x.bg}">${x.title}</div>`}<div class="pcap"><div class="row sp" style="align-items:flex-start"><div class="pt">${x.title}${x.ai?' <span class="pen">✎</span>':''}</div>${x.told?`<span class="edi"${A('phEdit',x.id)}>改</span>`:''}</div><div class="psub">${x.sub}${m.y?' · '+m.y:''}</div>${x.told?`<div class="pstory">${x.story}</div><div class="pmeta">${SRC.ai}名字、一句话和故事由小小整理，原话以原声为准</div>`:''}</div></div>`;
+ const tags=`<div class="ptags">${x.people.map(n=>`<span class="tagp">${n}</span>`).join('')}${m.per?`<span class="tagp">${m.per}</span>`:''}${m.pl?`<span class="tagp">${m.pl}</span>`:''}</div>`;
+ if(!x.told)return pol+tags+`<div class="k warm" style="margin-top:12px"><div class="t">谁来讲这张？</div><div class="whobar" style="margin:6px 0 4px">${TELLER().map((t,k)=>`<span class="chip${(S.phTeller||0)===k?' on':''}"${A('phTell',k)}>${t.lab}</span>`).join('')}</div><div class="m" style="line-height:1.7">${S.call}说话不方便也没关系：家人对着照片讲，讲完念给她听，她点头、握握手就算认可。也可以不录，陪她一起看看。</div></div>`;
+ const main=x.teller?`<div class="sec">${x.teller.n}替${S.call}讲的 ${SRC.proxy}${x.nod?`<span class="ftag ok2" style="margin-left:6px">${S.call}点头认可</span>`:''}</div>${VOICE(x.dur)}${x.nod?'':`<span class="chip on" style="margin-top:6px"${A('phNod',x.id)}>念给${S.call}听过了，她点头认可</span>`}`:`<div class="sec">${S.call}讲的 ${SRC.self}</div>${VOICE(x.dur)}`;
+ return pol+tags+main+`${(x.adds||[]).length?`<div class="sec">亲友补充 ${SRC.add}</div>${x.adds.map(a=>`<div class="addby"><span class="av sm">${a.by.slice(-1)}</span><b>${a.by}</b><span class="m">${a.r} · ${a.d}</span></div>${VOICE(a.dur,'lampv')}`).join('')}`:''}
+<div class="whobar" style="margin-top:12px"><span class="m">谁来补充</span>${PHWHO().map((w,k)=>`<span class="chip${(S.phWho||0)===k?' on':''}"${A('phWhoSet',k)}>${w.n}${k===0?'（我）':''}</span>`).join('')}</div><div class="m" style="margin:-2px 2px 0;font-size:11px">默认记在登录这部手机的人名下；旁边是别的亲友在讲，先点一下换人</div>`}};
 const PHWHO=()=>{const me=S.members.find(m=>m.n===S.me)||{n:S.me,r:''};return [me,...S.members.filter(m=>m.n!==S.me&&m.role!=='还没加入'),{n:'其他亲友',r:'亲友'}]};
 const phWho=()=>PHWHO()[S.phWho||0];
 ACT.phWhoSet=k=>{S.phWho=k;render()};
+const PKEY=['西湖','爸爸','老伴','结婚','藕夹','外婆','过年','手表','新疆','支边','宿舍','老师','学校','孩子','小时候','老家','院子','吊兰','厨房','合影'];
+const ptext=x=>[x.title,x.sub,x.story,x.tell,x.people.join(''),PM(x).per,PM(x).pl,PM(x).y,x.people.includes('王志明')?'爸爸老伴':'',x.people.includes('王秀兰')?'妈妈外婆':'',x.people.some(n=>n==='王敏'||n==='王军')?'孩子':''].join(' ');
+function psearch(q){const ks=PKEY.filter(k=>q.includes(k));return S.photos.map(x=>{const hit=ks.filter(k=>ptext(x).includes(k));return {x,hit}}).filter(r=>r.hit.length).sort((a,b)=>b.hit.length-a.hit.length)}
+const PEX=['西湖边和爸爸那张','外婆做藕夹的','妈妈在新疆支边的时候','老家的院子','孩子们小时候'];
+SC.psearch={t:'找照片',under:'album',chain:[{n:'album',p:{}}],dt:()=>'拾光碎片 · 说一句找照片',desc:'按住说一句话，小小按照片里的人、时间、地点和讲过的故事来找。妈妈说话不方便时，家人替她说也一样；找到了，就拿着手机陪她一起看。',
+ mic:{compose:1,ph:'说一句，比如：西湖边和爸爸那张',run:()=>{S.psq=S._typed||'找一下妈妈和爸爸在西湖边拍的那张';render()}},
+ body:()=>{const q=S.psq;if(!q)return `<div class="xxtip2"><b>说一句话就能找到照片</b><div class="m" style="margin-top:4px;line-height:1.7">可以说人、地方、年代，或者照片里发生了什么。讲过的故事也能搜到。</div></div><div class="sec">可以这样说</div><div class="asub">${PEX.map(v=>`<span class="chip"${A('psq',v)}>${v}</span>`).join('')}</div>`;
+ const R=psearch(q);return `<div class="bub u" style="margin-top:4px">${q}</div>${R.length?`<div class="bub x">找到 ${R.length} 张，最像的放在最前面。</div><div class="lst">${R.map(r=>LI(`<div class="t">${r.x.title}</div><div class="m">${PM(r.x).y?PM(r.x).y+' · ':''}${PM(r.x).pl||''}</div><div class="m" style="margin-top:2px">对上了：${r.hit.join('、')}</div>`,CHEV,r.x.img?`<span class="pthumb" style="background-image:url(${IMG[r.x.img]})"></span>`:`<span class="pthumb" style="background:${r.x.bg}"></span>`,G('photo',{id:r.x.id}))).join('')}</div>`:`<div class="bub x">没找到对得上的照片。换个说法试试，比如说照片里有谁、在哪儿。</div>`}<div class="sec">换一句</div><div class="asub">${PEX.filter(v=>v!==q).map(v=>`<span class="chip"${A('psq',v)}>${v}</span>`).join('')}</div>`}};
+ACT.psq=v=>{S.psq=v;render()};
+const TELLER=()=>[{n:S.call,lab:S.call+'讲'},{n:S.me,lab:'我替'+S.call+'讲'},{n:'其他亲友',lab:'其他亲友讲'}];
+ACT.phTell=k=>{S.phTeller=k;render()};
+ACT.phNod=id=>{photo(id).nod=1;render();toast('已标上：'+S.call+'点头认可')};
 SC.camera={t:'',noHd:1,dark:1,under:'help',chain:[{n:'album',p:{}}],dt:()=>'添加照片 · 翻拍老照片',desc:'家里的老照片多是纸质的，直接拍会歪、反光、模糊。选"翻拍老照片"对准拍一张，APP 自动摆正、裁边、去反光、变清楚。',
  body:()=>S.camBusy?`<div class="cam"><div class="proc"><div class="spin"></div><div id="procT">正在摆正…</div></div></div>`:`<div class="cam"><div class="row sp" style="padding:4px 0"><span class="bk w" data-back="1">‹</span><b>${S.cam?'翻拍老照片':'拍新照片'}</b><span style="width:30px"></span></div>
 <div class="frame">${S.cam?'把老照片放平<br>对准框拍一张':'对准要拍的东西'}</div><div class="c m2">${S.cam?'歪了会摆正 · 反光会去掉 · 模糊会变清楚':''}</div>
@@ -1271,9 +1315,9 @@ const resImg=x=>x.kind==='p'?`background-image:url(${IMG[x.img]});background-pos
 const favs=()=>S.favs||(S.favs={});
 const HEART=(id,big)=>`<span class="heart${favs()[id]?' on':''}${big?' big':''}"${A('fav',id)}>${favs()[id]?'♥':'♡'}</span>`;
 const resCard=x=>`<div class="rcard"${G(x.kind==='p'?'person':'org',{id:x.id})}><div class="rimg" style="${resImg(x)}">${x.kind==='o'?`<span class="rtag">${x.type}</span>`:`<span class="rtag">${x.role}</span>`}</div><div class="rb2"><div class="t clamp1">${x.n}</div><div class="row sp" style="margin-top:3px"><span class="m clamp1">${x.kind==='p'?x.title:(x.svc||[]).slice(0,3).join('、')}</span>${HEART(x.id)}</div></div></div>`;
-SC.res={t:'安宁资源',under:'hand',dt:()=>'安宁资源 · '+RTAB[S.rtab||0],desc:'上面分医院、机构、个人三类，可以按区域筛选、按名字搜索。点任意一张卡片，看照片、介绍和联系方式；点 ♡ 收藏。右上角"地图"换成地图看。',
- hd:()=>({r:`<span class="hbtn"${G('rmap')}>${ICON.pin}<em>地图</em></span>`}),
- body:()=>{const L=resList(),tb=S.rtab||0,q=(S.rs&&S.rs.q)||'';return `<div class="rtabs">${RTAB.map((x,k)=>`<span class="${k===tb?'on':''}"${A('rtab',k)}>${x}</span>`).join('')}<i></i><span class="rsel"${A('rarea')}>${S.rarea||'全部区域'} ▾</span><span class="rsel"${A('rsearch')}><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span></div>
+SC.res={t:'安宁资源',under:'hand',dt:()=>'安宁资源 · '+RTAB[S.rtab||0],desc:'屏幕上半是地图，看看附近有哪些医院、机构、志愿者和社工，点地图打开大图。下面分医院、机构、个人三类，可以按区域筛选、按名字搜索。点任意一张卡片，看照片、介绍和联系方式；点 ♡ 收藏。',
+ body:()=>{const L=resList(),tb=S.rtab||0,q=(S.rs&&S.rs.q)||'';const ic={医院:'医',安宁机构:'安',志愿者:'志',社工:'社'};return `<div class="rmapb"${G('rmap')}><div class="mapbg mini">${ORGS.map(o=>`<span class="mk" style="left:${o.x}px;top:${8+o.y*0.48}px"><em>${ic[o.type]}</em></span>`).join('')}<b class="area" style="left:110px;top:96px">南山区</b><b class="area" style="left:196px;top:182px">福田区</b></div><div class="rmapo"><div><b>附近的安宁资源</b><div class="m">深圳 ${ORGS.length} 家机构 · ${PEOPLE.length} 位个人</div></div><span class="chip on">打开地图</span></div></div>
+<div class="rtabs">${RTAB.map((x,k)=>`<span class="${k===tb?'on':''}"${A('rtab',k)}>${x}</span>`).join('')}<i></i><span class="rsel"${A('rarea')}>${S.rarea||'全部区域'} ▾</span><span class="rsel"${A('rsearch')}><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span></div>
 ${q?`<div class="qchip"${A('rclear')}>搜索：${q}　×</div>`:''}
 ${L.length?`<div class="rgrid">${L.map(resCard).join('')}</div>`:`<div class="empty">没找到合适的</div><span class="btn2"${G('chat',{mode:'hand'})}>不知道找谁？问问小小</span>`}
 <div class="lock">合作方：十方缘 · 更多机构陆续加入</div>`}};
@@ -1340,6 +1384,15 @@ ACT.ctDelOk=id=>{const c=ctOf(id);S.cts=cts().filter(x=>x.id!==id);S.msgs.unshif
 
 
 // ================= 说明书 =================
+function bookGate(p){S._bg={p:p||{},off:{}};bgSheet()}
+function bgSheet(){const g=S._bg,P=S.bookPend;const row=(x,k)=>`<div class="li tap"${A('bgTog',k)}><span class="ck${g.off[k]?'':' on'}">${g.off[k]?'':'✓'}</span><div class="grow"><div>${OWN[x.o]}${x.t}${x.s?' '+SRC[x.s]:''}</div><div class="dest">→ ${x.d.split(' · ')[1]} · ${x.by} ${x.when} 和小小聊的</div></div></div>`;
+ const grp=b=>{const L=P.map((x,k)=>[x,k]).filter(([x])=>x.d.startsWith(b));return L.length?`<div class="sec">${b} ${L.length}</div><div class="lst">${L.map(([x,k])=>row(x,k)).join('')}</div>`:''};
+ const n=P.filter((x,k)=>!g.off[k]).length;
+ sheet(`<div class="sh">说明书有新内容</div><div class="m" style="margin:-4px 2px 8px;line-height:1.6">上次确认是 ${S.bookConf}，之后又和小小聊出 ${P.length} 条。勾上的会加进说明书，不勾的先放着，下次进来还会问您。</div>${grp('个人说明书')}${grp('家庭说明书')}<span class="btn${n?'':' dis'}"${A('bgOk')}>加进说明书${n?'（'+n+' 条）':''}</span><span class="btn2"${A('bgSkip')}>先不加，直接看</span>`)}
+ACT.bgTog=k=>{S._bg.off[k]=!S._bg.off[k];bgSheet()};
+ACT.bgOk=()=>{const g=S._bg,keep=[];let n=0;S.bookPend.forEach((x,k)=>{if(g.off[k])keep.push(x);else{S.nodes[x.i].saved.push([x.o,x.t,x.d,x.s]);n++}});if(!n){toast('先勾一条');return}S.bookPend=keep;S.bookConf='今天 '+now();closeSheet();go('book',{...g.p,ok:1});toast('已加进说明书 '+n+' 条')};
+ACT.bgSkip=()=>{const g=S._bg;closeSheet();go('book',{...g.p,ok:1})};
+const pendN=b=>(S.bookPend||[]).filter(x=>x.d.startsWith(b)).length;
 function bookItems(prefix){const r=[];S.nodes.forEach((n,i)=>n.saved.forEach(x=>{if(x[2].startsWith(prefix))r.push({o:x[0],t:x[1],sec:x[2].split(' · ')[1].replace(/（.*）/,''),s:x[3],i})}));return r}
 const PSEC=['照护偏好','心愿','放不下的事','百年后','嘱托'];
 const PSEC_NODE={照护偏好:4,心愿:2,放不下的事:5,百年后:8,嘱托:9};
@@ -1347,14 +1400,14 @@ SC.fam={t:'我们家',dt:()=>'我们家',desc:'家里的事都收在这一页：
  body:()=>{const it=bookItems('个人说明书').length,done=S.nodes.filter(n=>n.st==='done').length,mem=S.members.filter(m=>m.role!=='还没加入');
  return `<div class="famh tap"${G('family')}><div class="row" style="gap:12px"><img src="${IMG.couple}"><div class="grow"><div class="big2">王秀兰 · ${S.call}</div><div class="m">73 岁 · 在家照护 · ${['知道','部分知道','不知道','不确定'][S.aware]}病情</div><div class="avs">${mem.map(m=>`<span class="av">${m.av}</span>`).join('')}<span class="m" style="margin-left:6px">${mem.length} 位家人 ›</span></div></div></div></div>
 <div class="sec">两本说明书</div><div class="bk2">
-<div class="bkc"${G('book',{seg:0})}><span class="ic big">${ICON.book}</span><div class="t">个人说明书</div><div class="m">怎样对待${S.call}</div><div class="bkn2">${it} 条记录</div></div>
-<div class="bkc b2"${G('book',{seg:1})}><span class="ic big">${ICON.family}</span><div class="t">家庭说明书</div><div class="m">全家说定了什么</div><div class="bkn2">陪伴手记 ${done} / 10</div></div></div>
+<div class="bkc"${G('book',{seg:0})}><span class="ic big">${ICON.book}</span><div class="t">个人说明书</div><div class="m">怎样对待${S.call}</div><div class="bkn2">${it} 条记录</div>${pendN('个人说明书')?`<div class="bknew">+${pendN('个人说明书')} 条待确认</div>`:''}</div>
+<div class="bkc b2"${G('book',{seg:1})}><span class="ic big">${ICON.family}</span><div class="t">家庭说明书</div><div class="m">全家说定了什么</div><div class="bkn2">陪伴手记 ${done} / 10</div>${pendN('家庭说明书')?`<div class="bknew">+${pendN('家庭说明书')} 条待确认</div>`:''}</div></div>
 <div class="lst">${LI(`<div class="t">${S.call}的健康背景</div><div class="m">诊断、过敏、在用药、医生</div>`,CHEV,'<span class="ic">✚</span>',G('reg'))}${LI('<div class="t">导出一页纸</div><div class="m">给护工、医生、社工、志愿者</div>',CHEV,'<span class="ic">⬇</span>',G('page1'))}</div>
 <div class="row sp"><div class="sec">需要搭把手</div><span class="lk2"${G('hand')}>全部 ›</span></div>
 <div class="g4b">${[['安宁资源','res','pin'],['找志愿者','vol','hand'],['常用联系人','contacts','phone'],['问问小小','chat','lamp',{mode:'hand'}]].map(x=>`<div${G(x[1],x[3])}><span>${ICON[x[2]]}</span>${x[0]}</div>`).join('')}</div>
 <div class="row sp"><div class="sec">服务与好物</div><span class="lk2"${G('shop')}>全部 ›</span></div><div class="kc shk">${SHOP.map(x=>`<div class="shc"${G(x.id==='comic'?'comic':'goods',{id:x.id})}><div class="sgp" style="background-image:url(${IMG[x.org?'o'+org(x.org).type:(x.cat==='留念制作'?(x.id==='comic'?'couple':'book'):'o安宁机构')]})">${x.cat}</div><div class="t clamp1">${x.n}</div><div class="m clamp1">${x.d}</div></div>`).join('')}</div>
 <div class="lst">${LI('<div class="t">我的与设置</div><div class="m">订单、通知、隐私</div>',CHEV,`<span class="av">${S.me.slice(-1)}</span>`,G('me'))}</div>`}};
-SC.book={t:'说明书',under:'fam',desc:()=>S.bookSeg?'家庭说明书：十件事做到哪了、全家已经说定和还要商量的事、最近谁在出力，都是按大家记下的自动整理的。':'个人说明书：按大家和小小记下的内容，整理成"怎样对待妈妈"。妈妈没同意给别人看的，不在这里，她离开后也不交出去。',
+SC.book={t:'说明书',under:'fam',desc:()=>(S.bookPend.length?'进说明书前会先弹窗：上次确认之后，和小小聊出的哪些内容要加进来，勾选确认后才会写进去。':'')+(S.bookSeg?'家庭说明书：十件事做到哪了、全家已经说定和还要商量的事、最近谁在出力，都是按大家记下的自动整理的。':'个人说明书：按大家和小小记下的内容，整理成"怎样对待妈妈"。妈妈没同意给别人看的，不在这里，她离开后也不交出去。'),
  enter:p=>{if(p&&p.seg!==undefined)S.bookSeg=p.seg},
  body:()=>`${SEG(['个人说明书','家庭说明书'],S.bookSeg,'bookSeg')}${S.bookSeg?famBook():perBook()}`};
 ACT.bookSeg=k=>{S.bookSeg=k;render(true)};
@@ -1511,7 +1564,7 @@ const NAV=[
  ['小小',[['小小 · 对话','xx'],['历史对话','xxhist'],['从首页聊：说说心里话','chat',{mode:'talk'}],['从疼痛提醒聊','chat',{mode:'pain'}]]],
  ['首页',[['首页','home'],['记录妈妈的今天','record'],['这几天的记录','daylog'],['疼痛提醒','alert'],['待办','todo'],['我该怎么办','how'],['消息','msgs']]],
  ['陪伴手记',[['十件事地图','map'],...NS.map((n,i)=>[n.name,'node',{i}]),['生前预嘱（开始前）','formintro'],['生前预嘱 · 一题一题问','form'],['生前预嘱 · 念给她听','formrev']]],
- ['帮 TA 张罗',[['帮 TA 张罗','help'],['拾光碎片','album'],['拾光长河（横屏）','river'],['翻拍老照片','camera'],['照片详情','photo',{id:'couple'}],['家风小书','jiafeng']]],
+ ['帮 TA 张罗',[['帮 TA 张罗','help'],['拾光碎片','album'],['说一句找照片','psearch'],['拾光长河（横屏）','river'],['翻拍老照片','camera'],['照片详情','photo',{id:'couple'}],['家风小书','jiafeng']]],
  ['搭把手',[['需要搭把手','hand'],['安宁资源 · 列表','res'],['机构详情','org',{id:'nsyy'}],['个人详情','person',{id:'linyue'}],['安宁资源 · 地图','rmap'],['照护者互助社群','comm'],['线下志愿者','vol'],['线上陪伴会','meet'],['常用联系人','contacts']]],
  ['我们家',[['我们家','fam'],['个人说明书','book',{seg:0}],['家庭说明书','book',{seg:1}],['妈妈的健康背景','reg'],['导出一页纸','page1']]],
  ['我的',[['我的','me'],['家庭成员','family'],['妈妈的信息','pinfo'],['服务与好物','shop'],['人生小漫剧预售','comic'],['订单与预约','orders'],['通知设置','notif'],['隐私与数据','privacy']]],
